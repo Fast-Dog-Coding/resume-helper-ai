@@ -2,6 +2,7 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.getResume = getResume;
+exports.getWritingStyle = getWritingStyle;
 /** Production projection service. A non-empty `baseUrl` or `RESUME_SERVICE_URL` overrides it. */
 const DEFAULT_RESUME_SERVICE_URL = "https://resume-master-nu.vercel.app";
 function serviceUrl(baseUrl) {
@@ -66,5 +67,49 @@ async function getResume(apiKey, options = {}, baseUrl) {
     }
     catch {
         throw new Error("getResume request failed");
+    }
+}
+/**
+ * Fetch one client's writing style.
+ * A non-empty `baseUrl` selects the service. Otherwise a non-empty
+ * `RESUME_SERVICE_URL` does. Otherwise the request goes to
+ * https://resume-master-nu.vercel.app. `options.parts` is sent as the `parts`
+ * query parameter. An empty or omitted list requests every part. Errors never
+ * include the API key or the response body. Transport failures and bodies that
+ * are not JSON throw "getWritingStyle request failed" with no cause. A non-OK
+ * status throws "getWritingStyle failed with HTTP <status>" and does not read
+ * the body. The request has no body.
+ */
+async function getWritingStyle(apiKey, baseUrl, options) {
+    if (typeof apiKey !== "string" || apiKey.length === 0) {
+        throw new Error("getWritingStyle requires an apiKey");
+    }
+    const root = serviceUrl(baseUrl);
+    const endpoint = new URL("/v1/writing-style", root.endsWith("/") ? root : `${root}/`);
+    const parts = options?.parts;
+    if (parts && parts.length > 0) {
+        endpoint.searchParams.set("parts", parts.join(","));
+    }
+    let response;
+    try {
+        response = await fetch(endpoint, {
+            method: "POST",
+            headers: {
+                Authorization: `Bearer ${apiKey}`,
+                Accept: "application/json",
+            },
+        });
+    }
+    catch {
+        throw new Error("getWritingStyle request failed");
+    }
+    if (!response.ok) {
+        throw new Error(`getWritingStyle failed with HTTP ${response.status}`);
+    }
+    try {
+        return (await response.json());
+    }
+    catch {
+        throw new Error("getWritingStyle request failed");
     }
 }

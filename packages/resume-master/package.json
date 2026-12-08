@@ -1,6 +1,6 @@
 {
   "name": "@fastdogcoding/resume-master",
-  "version": "2.1.1",
+  "version": "2.2.1",
   "type": "module",
   "main": "./index.cjs",
   "module": "./index.js",
@@ -14,8 +14,8 @@
   },
   "vendorStamp": {
     "clientId": "concierge",
-    "version": "2.1.1",
-    "commit": "3d941c41da12f25abce4a024798c293bc31cfe6f",
-    "generatedAt": "2026-11-11T18:34:38.178Z"
+    "version": "2.2.1",
+    "commit": "62c93864fa52543c58cd4166788cfb552249be04",
+    "generatedAt": "2026-12-07T18:38:21.525Z"
   }
 }

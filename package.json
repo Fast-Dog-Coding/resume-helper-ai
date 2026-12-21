@@ -12,6 +12,7 @@
     "test": "node --require ./test/setup-isolation.js --test test/*.test.js",
     "lint": "eslint . --max-warnings=0",
     "format": "prettier --write .",
+    "prepare": "husky",
     "push-patch": "npm version patch && git push",
     "push-minor": "npm version minor && git push",
     "push-major": "npm version major && git push"
@@ -38,6 +39,8 @@
     "eslint": "^10.17.0",
     "eslint-config-prettier": "^10.2.0",
     "globals": "^17.15.1",
+    "husky": "^9.1.7",
+    "lint-staged": "^17.7.1",
     "prettier": "^3.10.3"
   }
 }

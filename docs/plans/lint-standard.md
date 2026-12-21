@@ -344,7 +344,7 @@ Each step is one commit, verified on Node 26 (`node -v` → `v26.x`). Do not sta
   - Add `.github/workflows/ci.yml`: Node from `.nvmrc`, `npm ci`, `npm run lint`, `npm test`. No secrets. No live API env.
   - Verify: workflow file has no secret references; local Node 26 sequence matches CI.
 
-- [ ] **Step 9: husky + lint-staged (only after lint is green)**
+- [x] **Step 9: husky + lint-staged (only after lint is green)**
   - Add `"prepare": "husky"`, `.husky/pre-commit`, `.lintstagedrc.json` (eslint + prettier on staged files).
   - Verify: hook runs `eslint --max-warnings=0` on staged JS; a clean commit succeeds.
 

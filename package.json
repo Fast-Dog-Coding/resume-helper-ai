@@ -10,6 +10,7 @@
     "dev:vercel": "npx vercel dev",
     "sync:db": "node ./scripts/sync-concierge-db.js",
     "test": "node --require ./test/setup-isolation.js --test test/*.test.js",
+    "lint": "eslint . --max-warnings=0",
     "push-patch": "npm version patch && git push",
     "push-minor": "npm version minor && git push",
     "push-major": "npm version major && git push"
@@ -31,6 +32,10 @@
     "winston-mongodb": "^7.0.1"
   },
   "devDependencies": {
-    "@types/express": "^4.17.21"
+    "@eslint/js": "^10.0.1",
+    "@types/express": "^4.17.21",
+    "eslint": "^10.17.0",
+    "eslint-config-prettier": "^10.2.0",
+    "globals": "^17.15.1"
   }
 }

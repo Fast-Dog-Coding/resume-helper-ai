@@ -31,7 +31,7 @@ npm test
 npm start
 npm run sync:db
 npm run dev:vercel
-npm run lint    # added in Step 5 — fails on any warning
+npm run lint    # fails on any warning
 npm run format  # added in Step 7
 ```
 

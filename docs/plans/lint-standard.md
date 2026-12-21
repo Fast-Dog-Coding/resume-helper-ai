@@ -322,7 +322,7 @@ Each step is one commit, verified on Node 26 (`node -v` → `v26.x`). Do not sta
   - Untrack or refresh `.idea` only if Grant agrees.
   - Verify: `npm test` still green; `npm ci` still works.
 
-- [ ] **Step 5: ESLint 10 flat config**
+- [x] **Step 5: ESLint 10 flat config**
   - Add devDependencies: `eslint@10`, `@eslint/js`, `eslint-config-prettier`, `globals`.
   - Add `eslint.config.js` (CommonJS repo: use `eslint.config.mjs` or `"type"`-safe flat config). Ignore vendor, logs, coverage.
   - Browser override for `public/js/**`.

@@ -299,7 +299,7 @@ Each step is one commit, verified on Node 26 (`node -v` → `v26.x`). Do not sta
   - Write the sections in §5.
   - Verify: file exists; `config/instructions.md` unchanged; `npm test` still 38/38.
 
-- [ ] **Step 2: Pin editor and Prettier config**
+- [x] **Step 2: Pin editor and Prettier config**
   - Confirm `.nvmrc` is `26`.
   - Add `.editorconfig` (utf-8, lf, 2-space, trim trailing whitespace, final newline).
   - Add `.prettierrc` with the Grant-approved options (proposal in §4).

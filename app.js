@@ -1,4 +1,9 @@
-require('dotenv').config();
+// npm test sets NODE_ENV=test before this file loads so a developer .env
+// cannot fill keys the suite left unset. The test preload also points
+// DOTENV_CONFIG_PATH at a missing file for suites that set NODE_ENV later.
+if (process.env.NODE_ENV !== 'test') {
+  require('dotenv').config();
+}
 const { constants } = require('node:http2');
 const crypto = require('crypto');
 const createError = require('http-errors');

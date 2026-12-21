@@ -9,7 +9,7 @@
     "start": "node ./bin/www",
     "dev:vercel": "npx vercel dev",
     "sync:db": "node ./scripts/sync-concierge-db.js",
-    "test": "node --test test/*.test.js",
+    "test": "node --require ./test/setup-isolation.js --test test/*.test.js",
     "push-patch": "npm version patch && git push",
     "push-minor": "npm version minor && git push",
     "push-major": "npm version major && git push"

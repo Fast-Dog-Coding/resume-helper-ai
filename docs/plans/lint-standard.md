@@ -307,7 +307,7 @@ Each step is one commit, verified on Node 26 (`node -v` → `v26.x`). Do not sta
   - Do **not** run `prettier --write` yet.
   - Verify: `npx prettier --check` reports the expected drift; `config/instructions.md` is ignored.
 
-- [ ] **Step 3: Test safety / isolation**
+- [x] **Step 3: Test safety / isolation**
   - Add a test preload (for example `test/setup-isolation.js`) loaded from `npm test`.
   - Unset or replace live keys: `OPENROUTER_API_KEY`, `OPENROUTER_BASE_URL`, `RESUME_API_KEY`, `RESUME_SERVICE_URL`, `MONGODB_CONNECTION`, `MONGODB_DB_NAME`, `COOKIE_ENCRYPTION_KEY`.
   - Point Mongo at an unroutable fixture only in tests that need the variable present; otherwise leave it unset so winston-mongodb does not connect.

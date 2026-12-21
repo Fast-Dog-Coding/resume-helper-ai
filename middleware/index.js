@@ -53,17 +53,14 @@ function getThreadId(req, res, next) {
     if (encryptedId) {
       logger.debug(`encryptedId: ${encryptedId}`);
       threadId = decrypt(encryptedId);
-
     } else {
       threadId = crypto.randomUUID();
     }
 
     logger.debug(`threadId: ${threadId}`);
     req.threadId = threadId;
-
   } catch (error) {
     logger.error(JSON.stringify(error, null, 2));
-
   } finally {
     next();
   }
@@ -91,6 +88,5 @@ function setThreadId(req, res, next) {
   }
   next();
 }
-
 
 module.exports = { getThreadId, setThreadId };

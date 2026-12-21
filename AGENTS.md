@@ -12,18 +12,18 @@ Candidate Concierge is an Express/EJS chat app that answers questions about Gran
 
 **Working directory:** repo root.
 
-| Path | Role |
-|------|------|
-| `app.js` | Express app (Vercel entry) |
-| `bin/www` | Local HTTP server |
-| `config/` | Env validation, logger, context builder, UI strings, and the chatbot persona prompt `instructions.md` (not agent rules) |
-| `controllers/`, `routes/`, `middleware/`, `models/` | Request path and Mongo models |
-| `public/` | Browser CSS/JS |
-| `views/` | EJS templates |
-| `packages/resume-master/` | Vendored projection client |
-| `scripts/` | DB sync script |
-| `test/` | `node --test` suite |
-| `docs/` | Privacy copy and plans |
+| Path                                                | Role                                                                                                                    |
+| --------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------- |
+| `app.js`                                            | Express app (Vercel entry)                                                                                              |
+| `bin/www`                                           | Local HTTP server                                                                                                       |
+| `config/`                                           | Env validation, logger, context builder, UI strings, and the chatbot persona prompt `instructions.md` (not agent rules) |
+| `controllers/`, `routes/`, `middleware/`, `models/` | Request path and Mongo models                                                                                           |
+| `public/`                                           | Browser CSS/JS                                                                                                          |
+| `views/`                                            | EJS templates                                                                                                           |
+| `packages/resume-master/`                           | Vendored projection client                                                                                              |
+| `scripts/`                                          | DB sync script                                                                                                          |
+| `test/`                                             | `node --test` suite                                                                                                     |
+| `docs/`                                             | Privacy copy and plans                                                                                                  |
 
 ```bash
 npm ci
@@ -32,7 +32,7 @@ npm start
 npm run sync:db
 npm run dev:vercel
 npm run lint    # fails on any warning
-npm run format  # added in Step 7
+npm run format
 ```
 
 ## Working rules

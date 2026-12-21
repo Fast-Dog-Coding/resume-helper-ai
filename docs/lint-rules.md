@@ -24,31 +24,31 @@ Base: `@eslint/js` `recommended`, then `eslint-config-prettier` last so formatti
 
 Files: `**/*.{js,mjs,cjs}` and the extensionless CommonJS entry `bin/www`.
 
-| Scope | `sourceType` | Globals |
-|-------|--------------|---------|
-| `**/*.js`, `bin/www` (Node / CommonJS) | `commonjs` | `globals.node` |
-| `**/*.mjs` (ESM) | `module` | `globals.node` |
-| `public/js/**` (browser) | `script` | `globals.browser` plus `marked` (`readonly`, CDN script) |
+| Scope                                  | `sourceType` | Globals                                                  |
+| -------------------------------------- | ------------ | -------------------------------------------------------- |
+| `**/*.js`, `bin/www` (Node / CommonJS) | `commonjs`   | `globals.node`                                           |
+| `**/*.mjs` (ESM)                       | `module`     | `globals.node`                                           |
+| `public/js/**` (browser)               | `script`     | `globals.browser` plus `marked` (`readonly`, CDN script) |
 
 Extra rules, all `error`:
 
-| Rule | Options |
-|------|---------|
-| `eqeqeq` | `always` |
+| Rule             | Options                                                                            |
+| ---------------- | ---------------------------------------------------------------------------------- |
+| `eqeqeq`         | `always`                                                                           |
 | `no-unused-vars` | `argsIgnorePattern`, `varsIgnorePattern`, and `caughtErrorsIgnorePattern` are `^_` |
-| `no-console` | fully enabled (no allowed methods) |
+| `no-console`     | fully enabled (no allowed methods)                                                 |
 
 ## Ignored paths
 
-| Path | Why |
-|------|-----|
+| Path                        | Why                                                                        |
+| --------------------------- | -------------------------------------------------------------------------- |
 | `packages/resume-master/**` | Vendored generated client. Re-vendor from resume-master; do not hand-edit. |
-| `logs/` | Runtime log output. Gitignored. |
-| `coverage/` | Test coverage output. |
-| `node_modules/` | Installed dependencies. |
+| `logs/`                     | Runtime log output. Gitignored.                                            |
+| `coverage/`                 | Test coverage output.                                                      |
+| `node_modules/`             | Installed dependencies.                                                    |
 
 ## Appeals log
 
 | Date | Rule | File | Request | Decision | Decided by |
-|------|------|------|---------|----------|------------|
-| | | | | | |
+| ---- | ---- | ---- | ------- | -------- | ---------- |
+|      |      |      |         |          |            |

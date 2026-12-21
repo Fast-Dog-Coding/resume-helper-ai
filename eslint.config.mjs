@@ -6,30 +6,25 @@ const lintFiles = ['**/*.{js,mjs,cjs}', 'bin/www'];
 
 export default [
   {
-    ignores: [
-      'node_modules/**',
-      'logs/**',
-      'coverage/**',
-      'packages/resume-master/**',
-    ],
+    ignores: ['node_modules/**', 'logs/**', 'coverage/**', 'packages/resume-master/**']
   },
   {
     files: lintFiles,
-    ...js.configs.recommended,
+    ...js.configs.recommended
   },
   {
     files: ['**/*.js', 'bin/www'],
     languageOptions: {
       sourceType: 'commonjs',
-      globals: globals.node,
-    },
+      globals: globals.node
+    }
   },
   {
     files: ['**/*.mjs'],
     languageOptions: {
       sourceType: 'module',
-      globals: globals.node,
-    },
+      globals: globals.node
+    }
   },
   {
     files: ['public/js/**'],
@@ -37,9 +32,9 @@ export default [
       sourceType: 'script',
       globals: {
         ...globals.browser,
-        marked: 'readonly',
-      },
-    },
+        marked: 'readonly'
+      }
+    }
   },
   {
     files: lintFiles,
@@ -50,11 +45,11 @@ export default [
         {
           argsIgnorePattern: '^_',
           varsIgnorePattern: '^_',
-          caughtErrorsIgnorePattern: '^_',
-        },
+          caughtErrorsIgnorePattern: '^_'
+        }
       ],
-      'no-console': 'error',
-    },
+      'no-console': 'error'
+    }
   },
-  eslintConfigPrettier,
+  eslintConfigPrettier
 ];

@@ -39,34 +39,40 @@ const { clearResumeCache } = require('../config/context');
 const UPSTREAM_BODY = '<html>UPSTREAM-SECRET-BODY';
 const GENERIC_ERROR = 'Internal server error';
 
-function request(baseUrl, { method = 'POST', path: requestPath = '/api/ask-assistant', body, headers = {} }) {
+function request(
+  baseUrl,
+  { method = 'POST', path: requestPath = '/api/ask-assistant', body, headers = {} }
+) {
   const payload = body === undefined ? null : Buffer.from(body);
   const url = new URL(requestPath, baseUrl);
 
   return new Promise((resolve, reject) => {
-    const req = http.request({
-      hostname: url.hostname,
-      port: url.port,
-      path: `${url.pathname}${url.search}`,
-      method,
-      headers: {
-        ...headers,
-        ...(payload ? { 'content-length': payload.length } : {})
-      }
-    }, (res) => {
-      const chunks = [];
-      res.on('data', (chunk) => chunks.push(chunk));
-      res.on('end', () => {
-        const raw = Buffer.concat(chunks).toString('utf8');
-        let json;
-        try {
-          json = JSON.parse(raw);
-        } catch {
-          json = undefined;
+    const req = http.request(
+      {
+        hostname: url.hostname,
+        port: url.port,
+        path: `${url.pathname}${url.search}`,
+        method,
+        headers: {
+          ...headers,
+          ...(payload ? { 'content-length': payload.length } : {})
         }
-        resolve({ status: res.statusCode, headers: res.headers, raw, json });
-      });
-    });
+      },
+      (res) => {
+        const chunks = [];
+        res.on('data', (chunk) => chunks.push(chunk));
+        res.on('end', () => {
+          const raw = Buffer.concat(chunks).toString('utf8');
+          let json;
+          try {
+            json = JSON.parse(raw);
+          } catch {
+            json = undefined;
+          }
+          resolve({ status: res.statusCode, headers: res.headers, raw, json });
+        });
+      }
+    );
     req.on('error', reject);
     req.end(payload || undefined);
   });

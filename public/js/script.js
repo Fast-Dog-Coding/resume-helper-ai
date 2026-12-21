@@ -42,7 +42,11 @@
 
   // Close panel when clicking outside
   document.addEventListener('click', (event) => {
-    if (!infoPanel.contains(event.target) && !infoBtn.contains(event.target) && infoPanel.classList.contains('open')) {
+    if (
+      !infoPanel.contains(event.target) &&
+      !infoBtn.contains(event.target) &&
+      infoPanel.classList.contains('open')
+    ) {
       infoPanel.classList.remove('open');
       updateInfoToggleState();
     }
@@ -70,20 +74,19 @@
     return fetch(url, {
       headers: { 'Content-Type': 'application/json' },
       ...options
-    })
-      .then(async response => {
-        if (!response.ok) {
-          let errorMsg = 'Network response was not ok';
-          try {
-            const data = await response.json();
-            errorMsg = data.error || data.message || errorMsg;
-          } catch {
-            // keep default if not json
-          }
-          throw new Error(errorMsg);
+    }).then(async (response) => {
+      if (!response.ok) {
+        let errorMsg = 'Network response was not ok';
+        try {
+          const data = await response.json();
+          errorMsg = data.error || data.message || errorMsg;
+        } catch {
+          // keep default if not json
         }
-        return response.json();
-      });
+        throw new Error(errorMsg);
+      }
+      return response.json();
+    });
   }
 
   /**
@@ -91,7 +94,7 @@
    */
   function getThreadMessages() {
     fetchData('/api/thread/messages')
-      .then(data => {
+      .then((data) => {
         setMessages(data.messages);
         if (data.messages.length === 0) {
           infoPanel.classList.add('open');
@@ -108,7 +111,7 @@
    */
   function startProgressMessage() {
     const source = (window.APP_CONFIG && window.APP_CONFIG.loadingMessages) || [
-      'I\'m looking...',
+      "I'm looking...",
       'Still working...',
       'Almost there...'
     ];
@@ -154,7 +157,7 @@
         method: 'POST',
         body: JSON.stringify({ content: question })
       })
-        .then(data => setMessages(data.messages))
+        .then((data) => setMessages(data.messages))
         .catch(handleError)
         .finally(() => {
           toggleInput(false);
@@ -173,7 +176,7 @@
    */
   function setMessages(messages) {
     chatContainer.innerHTML = '';
-    messages.forEach(message => addMessage(message.content, message.role));
+    messages.forEach((message) => addMessage(message.content, message.role));
     scrollToBottom();
   }
 
@@ -198,7 +201,7 @@
     chatContainer.scrollTop = chatContainer.scrollHeight;
   }
   function resetThread() {
-    if (confirm("Clear this chat? Really?")) {
+    if (confirm('Clear this chat? Really?')) {
       fetch('/api/thread', { method: 'DELETE' }).then(() => {
         setMessages([]);
         questionInput.value = '';
@@ -226,5 +229,4 @@
 
   // Initial call to fetch messages for the current thread
   getThreadMessages();
-
 })();

@@ -19,23 +19,26 @@ function postJson(baseUrl, body) {
   const url = new URL('/api/ask-assistant', baseUrl);
 
   return new Promise((resolve, reject) => {
-    const req = http.request({
-      hostname: url.hostname,
-      port: url.port,
-      path: url.pathname,
-      method: 'POST',
-      headers: {
-        'content-type': 'application/json',
-        'content-length': Buffer.byteLength(payload)
+    const req = http.request(
+      {
+        hostname: url.hostname,
+        port: url.port,
+        path: url.pathname,
+        method: 'POST',
+        headers: {
+          'content-type': 'application/json',
+          'content-length': Buffer.byteLength(payload)
+        }
+      },
+      (res) => {
+        const chunks = [];
+        res.on('data', (chunk) => chunks.push(chunk));
+        res.on('end', () => {
+          const raw = Buffer.concat(chunks).toString('utf8');
+          resolve({ status: res.statusCode, json: JSON.parse(raw) });
+        });
       }
-    }, (res) => {
-      const chunks = [];
-      res.on('data', (chunk) => chunks.push(chunk));
-      res.on('end', () => {
-        const raw = Buffer.concat(chunks).toString('utf8');
-        resolve({ status: res.statusCode, json: JSON.parse(raw) });
-      });
-    });
+    );
     req.on('error', reject);
     req.end(payload);
   });
@@ -86,6 +89,8 @@ describe('POST /api/ask-assistant input validation', () => {
   test('rejects content longer than 8000 characters', async () => {
     const response = await postJson(baseUrl, { content: `a${'b'.repeat(8000)}` });
     assert.equal(response.status, 400);
-    assert.deepEqual(response.json, { error: 'Message exceeds maximum length of 8000 characters.' });
+    assert.deepEqual(response.json, {
+      error: 'Message exceeds maximum length of 8000 characters.'
+    });
   });
 });

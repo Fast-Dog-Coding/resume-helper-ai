@@ -37,9 +37,11 @@ function parseOpenRouterModels(raw) {
  * @returns {boolean}
  */
 function isNonEmptyStringArray(value) {
-  return Array.isArray(value)
-    && value.length > 0
-    && value.every((item) => typeof item === 'string' && item.trim() !== '');
+  return (
+    Array.isArray(value) &&
+    value.length > 0 &&
+    value.every((item) => typeof item === 'string' && item.trim() !== '')
+  );
 }
 
 module.exports = {

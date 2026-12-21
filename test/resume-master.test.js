@@ -73,27 +73,34 @@ describe('getResume', { concurrency: false }, () => {
     await getResume(API_KEY, {}, '   ');
     await getResume(API_KEY, {}, 'https://slash.northwater.example/');
 
-    assert.deepEqual(calls.map((call) => call.url), [
-      'https://env.northwater.example/v1/resume',
-      'https://explicit.northwater.example/v1/resume',
-      'https://env.northwater.example/v1/resume',
-      'https://slash.northwater.example/v1/resume'
-    ]);
+    assert.deepEqual(
+      calls.map((call) => call.url),
+      [
+        'https://env.northwater.example/v1/resume',
+        'https://explicit.northwater.example/v1/resume',
+        'https://env.northwater.example/v1/resume',
+        'https://slash.northwater.example/v1/resume'
+      ]
+    );
   });
 
   test('POSTs /v1/resume with the bearer token and omits asOf', async () => {
     delete process.env.RESUME_SERVICE_URL;
     const { calls } = installFetch();
 
-    await getResume(API_KEY, {
-      projectIds: ['harbor'],
-      workIds: ['northwater'],
-      keywords: ['node'],
-      mode: 'strict',
-      cutOffDate: '2018',
-      asOf: '2026-01-01',
-      extra: 'drop-me'
-    }, 'https://resume.northwater.example');
+    await getResume(
+      API_KEY,
+      {
+        projectIds: ['harbor'],
+        workIds: ['northwater'],
+        keywords: ['node'],
+        mode: 'strict',
+        cutOffDate: '2018',
+        asOf: '2026-01-01',
+        extra: 'drop-me'
+      },
+      'https://resume.northwater.example'
+    );
 
     const body = JSON.parse(calls[0].init.body);
     assert.equal(calls[0].init.method, 'POST');
@@ -113,7 +120,11 @@ describe('getResume', { concurrency: false }, () => {
   test('sends cutOffDate when the property is present and drops a mode that is not strict or expand', async () => {
     const { calls } = installFetch();
 
-    await getResume(API_KEY, { mode: 'loose', cutOffDate: null }, 'https://resume.northwater.example');
+    await getResume(
+      API_KEY,
+      { mode: 'loose', cutOffDate: null },
+      'https://resume.northwater.example'
+    );
 
     assert.deepEqual(JSON.parse(calls[0].init.body), { cutOffDate: null });
   });
@@ -135,27 +146,36 @@ describe('getResume', { concurrency: false }, () => {
     };
 
     installFetch({ status: 403, body: secretBody });
-    await assert.rejects(() => getResume(API_KEY), (error) => {
-      assert.equal(error.message, 'getResume failed with HTTP 403');
-      assertKeyAndBodyScrubbed(error);
-      return true;
-    });
+    await assert.rejects(
+      () => getResume(API_KEY),
+      (error) => {
+        assert.equal(error.message, 'getResume failed with HTTP 403');
+        assertKeyAndBodyScrubbed(error);
+        return true;
+      }
+    );
 
     installFetch({ status: 500, body: secretBody });
-    await assert.rejects(() => getResume(API_KEY), (error) => {
-      assert.equal(error.message, 'getResume failed with HTTP 500');
-      assertKeyAndBodyScrubbed(error);
-      return true;
-    });
+    await assert.rejects(
+      () => getResume(API_KEY),
+      (error) => {
+        assert.equal(error.message, 'getResume failed with HTTP 500');
+        assertKeyAndBodyScrubbed(error);
+        return true;
+      }
+    );
 
     installFetch({
       throwError: new Error(`connect ECONNREFUSED ${API_KEY} super-secret-body internal-debug`)
     });
-    await assert.rejects(() => getResume(API_KEY), (error) => {
-      assert.equal(error.message, 'getResume request failed');
-      assertKeyAndBodyScrubbed(error);
-      return true;
-    });
+    await assert.rejects(
+      () => getResume(API_KEY),
+      (error) => {
+        assert.equal(error.message, 'getResume request failed');
+        assertKeyAndBodyScrubbed(error);
+        return true;
+      }
+    );
   });
 
   test('replaces a non-JSON success body with getResume request failed and no cause', async () => {
@@ -164,12 +184,15 @@ describe('getResume', { concurrency: false }, () => {
       body: `<html>super-secret-body ${API_KEY} internal-debug is not valid JSON`
     });
 
-    await assert.rejects(() => getResume(API_KEY), (error) => {
-      assert.equal(error.message, 'getResume request failed');
-      assert.equal(error.message.includes('Unexpected token'), false);
-      assert.equal(error.message.includes('not valid JSON'), false);
-      assertKeyAndBodyScrubbed(error);
-      return true;
-    });
+    await assert.rejects(
+      () => getResume(API_KEY),
+      (error) => {
+        assert.equal(error.message, 'getResume request failed');
+        assert.equal(error.message.includes('Unexpected token'), false);
+        assert.equal(error.message.includes('not valid JSON'), false);
+        assertKeyAndBodyScrubbed(error);
+        return true;
+      }
+    );
   });
 });

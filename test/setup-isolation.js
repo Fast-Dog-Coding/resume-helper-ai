@@ -29,11 +29,12 @@ for (const key of LIVE_ENV_KEYS) {
 }
 
 function requestHost(input) {
-  const raw = typeof input === 'string' || input instanceof URL
-    ? input
-    : input && typeof input.url === 'string'
-      ? input.url
-      : null;
+  const raw =
+    typeof input === 'string' || input instanceof URL
+      ? input
+      : input && typeof input.url === 'string'
+        ? input.url
+        : null;
   if (raw === null) {
     return null;
   }
@@ -56,7 +57,7 @@ global.fetch = async function isolatedFetch(input, init) {
     const target = host || '(no host)';
     throw new Error(
       `Test isolation blocked a network request to ${target}. ` +
-      'Tests may only call localhost, 127.0.0.1, or ::1, or replace global.fetch.'
+        'Tests may only call localhost, 127.0.0.1, or ::1, or replace global.fetch.'
     );
   }
   return realFetch(input, init);

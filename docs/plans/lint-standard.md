@@ -6,37 +6,37 @@ Audit date: 2026-12-21. Baseline branch: `develop`.
 
 ## 1. Baseline on Node 26
 
-| Item | Value |
-|------|--------|
-| `develop` SHA | `5ac6ad5aed7c638aa0de37e9739f0945d89b4e90` |
-| `develop` tip | `Merge pull request #49 from Fast-Dog-Coding/cursor/revendor-resume-master-2.2.1-ebee` |
-| `node -v` | `v26.15.1` (nvm `lts/lithium`) |
-| `npm -v` | `11.21.3` |
-| `package.json` name / version | `candidate-concierge` / `2.1.0` |
-| `engines.node` | `^26.13.0` |
-| `.nvmrc` | `26` (present; matches Node 26) |
-| `.editorconfig` | absent |
-| Prettier config | absent |
-| ESLint config | absent |
-| `AGENTS.md` / `CLAUDE.md` | absent |
-| `.github/workflows` | none (GitHub API: 0 workflows) |
-| husky / lint-staged | absent |
-| GitHub default branch | `main` |
-| Git tags | `v2.0.0`, `v2.1.0` (`v` + semver). `v2.1.0` points at `main` (`e775f95`). `develop` is 11 commits ahead of that tag and still declares `2.1.0`. |
-| Module type | CommonJS (`package.json` has no `"type": "module"`). App, tests, scripts, and `bin/www` use `require`. |
-| Vendored client | `packages/resume-master` `@fastdogcoding/resume-master@2.2.1`, `"type": "module"`, CJS entry `index.cjs`, ESM entry `index.js`. Generated; treat as vendor. |
+| Item                          | Value                                                                                                                                                       |
+| ----------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `develop` SHA                 | `5ac6ad5aed7c638aa0de37e9739f0945d89b4e90`                                                                                                                  |
+| `develop` tip                 | `Merge pull request #49 from Fast-Dog-Coding/cursor/revendor-resume-master-2.2.1-ebee`                                                                      |
+| `node -v`                     | `v26.15.1` (nvm `lts/lithium`)                                                                                                                              |
+| `npm -v`                      | `11.21.3`                                                                                                                                                   |
+| `package.json` name / version | `candidate-concierge` / `2.1.0`                                                                                                                             |
+| `engines.node`                | `^26.13.0`                                                                                                                                                  |
+| `.nvmrc`                      | `26` (present; matches Node 26)                                                                                                                             |
+| `.editorconfig`               | absent                                                                                                                                                      |
+| Prettier config               | absent                                                                                                                                                      |
+| ESLint config                 | absent                                                                                                                                                      |
+| `AGENTS.md` / `CLAUDE.md`     | absent                                                                                                                                                      |
+| `.github/workflows`           | none (GitHub API: 0 workflows)                                                                                                                              |
+| husky / lint-staged           | absent                                                                                                                                                      |
+| GitHub default branch         | `main`                                                                                                                                                      |
+| Git tags                      | `v2.0.0`, `v2.1.0` (`v` + semver). `v2.1.0` points at `main` (`e775f95`). `develop` is 11 commits ahead of that tag and still declares `2.1.0`.             |
+| Module type                   | CommonJS (`package.json` has no `"type": "module"`). App, tests, scripts, and `bin/www` use `require`.                                                      |
+| Vendored client               | `packages/resume-master` `@fastdogcoding/resume-master@2.2.1`, `"type": "module"`, CJS entry `index.cjs`, ESM entry `index.js`. Generated; treat as vendor. |
 
 ### `package.json` scripts
 
-| Script | Command |
-|--------|---------|
-| `start` | `node ./bin/www` |
-| `dev:vercel` | `npx vercel dev` |
-| `sync:db` | `node ./scripts/sync-concierge-db.js` |
-| `test` | `node --test test/*.test.js` |
-| `push-patch` | `npm version patch && git push` |
-| `push-minor` | `npm version minor && git push` |
-| `push-major` | `npm version major && git push` |
+| Script       | Command                               |
+| ------------ | ------------------------------------- |
+| `start`      | `node ./bin/www`                      |
+| `dev:vercel` | `npx vercel dev`                      |
+| `sync:db`    | `node ./scripts/sync-concierge-db.js` |
+| `test`       | `node --test test/*.test.js`          |
+| `push-patch` | `npm version patch && git push`       |
+| `push-minor` | `npm version minor && git push`       |
+| `push-major` | `npm version major && git push`       |
 
 No `lint`, `format`, or `prepare` script.
 
@@ -48,11 +48,11 @@ Succeeded on Node 26: `added 161 packages, and audited 163 packages`. Exit 0.
 
 Exit 1. **3 critical**, 0 high/moderate/low.
 
-| Package | Severity | Notes |
-|---------|----------|--------|
+| Package                                             | Severity | Notes                                                                                                                             |
+| --------------------------------------------------- | -------- | --------------------------------------------------------------------------------------------------------------------------------- |
 | `mongodb` `3.3.3`–`7.9.0-dev…` (installed `6.21.0`) | critical | GHSA-qmhq-mh7j-xr7c, GHSA-77w5-j825-v4qm, GHSA-c5cf-gf4q-92vj. Direct dependency and nested under `mongoose` / `winston-mongodb`. |
-| `mongoose` `5.7.6`–`9.11.4` (installed `8.24.8`) | critical | Depends on vulnerable `mongodb`. |
-| `winston-mongodb` `>=5.0.1` (installed `7.0.1`) | critical | Depends on vulnerable `mongodb`. |
+| `mongoose` `5.7.6`–`9.11.4` (installed `8.24.8`)    | critical | Depends on vulnerable `mongodb`.                                                                                                  |
+| `winston-mongodb` `>=5.0.1` (installed `7.0.1`)     | critical | Depends on vulnerable `mongodb`.                                                                                                  |
 
 `npm audit fix --force` would install `mongodb@7.10.1` (breaking). Out of scope for the lint rollout; flag for Grant.
 
@@ -107,21 +107,21 @@ So a clean `npm test` on this audit machine did not call OpenAI, Gemini, OpenRou
 
 Leave `config/instructions.md` untouched. It is the chatbot persona prompt (Rio / Candidate Concierge), not agent rules.
 
-| Candidate | Why | Suggested action |
-|-----------|-----|------------------|
-| `scripts/migrate-knowledge.js` | Reads gitignored `data/*.md` into Mongo. README/ROADMAP say resume facts now come from resume-master; only the STAR doc stays in Knowledge. Not an npm script. | Ask Grant, then delete if obsolete. |
-| `scripts/populate-keywords.js` | Maps legacy `01_`–`06_` knowledge filenames. Sync now deletes every Knowledge doc other than the STAR file. Not an npm script. | Ask Grant, then delete if obsolete. |
-| Direct `mongodb` dependency | No app file `require('mongodb')`. `mongoose` and `winston-mongodb` already depend on it. Also the audit root. | Ask Grant; removing it is a dependency change, not required for lint. |
-| `@types/express` | JSDoc in `middleware/index.js` uses Express types. Keep unless Grant wants a types-free JS repo. | Keep. |
-| `.idea/**` (tracked) | WebStorm project files. `.idea/runConfigurations/bin_www.xml` still opens `http://localhost:3000/` while the app defaults to `3100`. | Ask Grant whether to untrack `.idea` or refresh the run config. |
-| `.vscode/launch.json` | JSONC with comments. Useful. Prettier would rewrite it. | Keep; add to `.prettierignore` or accept format. |
-| `logs/` after tests | Created by unisolated logger. Already gitignored. | Isolation step should send test logs to a temp dir. |
-| `.DS_Store` | None tracked. Already gitignored. | No action. |
-| `packages/resume-master/**` | Vendored generated client, including unused `getWritingStyle`. | Do not edit by hand. Ignore in ESLint/Prettier. Re-vendor from resume-master when that package changes. |
-| `DEPLOYMENT.md` vs `vercel.json` | Doc still shows a 60 s `maxDuration` snippet; `vercel.json` is already `300`. | Docs fix, separate from lint. |
-| `.idea` run config port 3000 | Stale vs `PORT` default 3100. | Optional cleanup. |
-| `README.md` install line | Says `npm install`; CI should use `npm ci`. | Update when adding lint/CI docs. |
-| `ROADMAP.md` | Present. Notes Vercel cutover leftovers and open test gaps. | Leave for product work. |
+| Candidate                        | Why                                                                                                                                                            | Suggested action                                                                                        |
+| -------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------- |
+| `scripts/migrate-knowledge.js`   | Reads gitignored `data/*.md` into Mongo. README/ROADMAP say resume facts now come from resume-master; only the STAR doc stays in Knowledge. Not an npm script. | Ask Grant, then delete if obsolete.                                                                     |
+| `scripts/populate-keywords.js`   | Maps legacy `01_`–`06_` knowledge filenames. Sync now deletes every Knowledge doc other than the STAR file. Not an npm script.                                 | Ask Grant, then delete if obsolete.                                                                     |
+| Direct `mongodb` dependency      | No app file `require('mongodb')`. `mongoose` and `winston-mongodb` already depend on it. Also the audit root.                                                  | Ask Grant; removing it is a dependency change, not required for lint.                                   |
+| `@types/express`                 | JSDoc in `middleware/index.js` uses Express types. Keep unless Grant wants a types-free JS repo.                                                               | Keep.                                                                                                   |
+| `.idea/**` (tracked)             | WebStorm project files. `.idea/runConfigurations/bin_www.xml` still opens `http://localhost:3000/` while the app defaults to `3100`.                           | Ask Grant whether to untrack `.idea` or refresh the run config.                                         |
+| `.vscode/launch.json`            | JSONC with comments. Useful. Prettier would rewrite it.                                                                                                        | Keep; add to `.prettierignore` or accept format.                                                        |
+| `logs/` after tests              | Created by unisolated logger. Already gitignored.                                                                                                              | Isolation step should send test logs to a temp dir.                                                     |
+| `.DS_Store`                      | None tracked. Already gitignored.                                                                                                                              | No action.                                                                                              |
+| `packages/resume-master/**`      | Vendored generated client, including unused `getWritingStyle`.                                                                                                 | Do not edit by hand. Ignore in ESLint/Prettier. Re-vendor from resume-master when that package changes. |
+| `DEPLOYMENT.md` vs `vercel.json` | Doc still shows a 60 s `maxDuration` snippet; `vercel.json` is already `300`.                                                                                  | Docs fix, separate from lint.                                                                           |
+| `.idea` run config port 3000     | Stale vs `PORT` default 3100.                                                                                                                                  | Optional cleanup.                                                                                       |
+| `README.md` install line         | Says `npm install`; CI should use `npm ci`.                                                                                                                    | Update when adding lint/CI docs.                                                                        |
+| `ROADMAP.md`                     | Present. Notes Vercel cutover leftovers and open test gaps.                                                                                                    | Leave for product work.                                                                                 |
 
 No tracked `.DS_Store`, no obsolete lockfiles, no `eslint-disable` comments in the tree.
 
@@ -147,42 +147,42 @@ Dry-run lived in `/tmp` (`eslint@10.17.0`, `@eslint/js@10.0.1`, `eslint-config-p
 
 ### Finding counts
 
-| Config | Errors | Warnings | Files |
-|--------|--------|----------|-------|
-| recommended + prettier only | 5 | 0 | 5 |
-| recommended + `eqeqeq` + `no-unused-vars` (`^_`) + `no-console: error` | **9** | 0 | 6 |
-| same, but `no-console` allows `console.error` | 6 | 0 | 6 |
-| policy plus `curly`, `no-var`, `prefer-const`, `radix`, `no-implicit-coercion`, `object-shorthand`, `prefer-template` | 22 | 0 | 10 |
-| vendored `packages/resume-master` recommended | 0 | 0 | 0 |
+| Config                                                                                                                | Errors | Warnings | Files |
+| --------------------------------------------------------------------------------------------------------------------- | ------ | -------- | ----- |
+| recommended + prettier only                                                                                           | 5      | 0        | 5     |
+| recommended + `eqeqeq` + `no-unused-vars` (`^_`) + `no-console: error`                                                | **9**  | 0        | 6     |
+| same, but `no-console` allows `console.error`                                                                         | 6      | 0        | 6     |
+| policy plus `curly`, `no-var`, `prefer-const`, `radix`, `no-implicit-coercion`, `object-shorthand`, `prefer-template` | 22     | 0        | 10    |
+| vendored `packages/resume-master` recommended                                                                         | 0      | 0        | 0     |
 
 Recommended extras `curly`, `no-var`, `radix`, and `no-implicit-coercion` produced **0** findings. `prefer-const`, `object-shorthand`, and `prefer-template` produced the extra 13. Prefer enabling the 9-finding policy first; treat `prefer-template` / `object-shorthand` as optional later.
 
 ### Every finding (policy config: recommended + eqeqeq + no-unused-vars `^_` + no-console)
 
-| File | Line | Rule | Brief fix |
-|------|------|------|-----------|
-| `app.js` | 96 | `no-unused-vars` | Express error handler must keep the fourth arg. Rename `next` to `_next`. |
-| `app.js` | 104 | `no-console` | Replace `console.error(err.message)` with `logger.error`. |
-| `app.js` | 106 | `no-console` | Replace `console.error(err.stack)` with `logger.error`. |
-| `config/context.js` | 68 | `no-unused-vars` | `stripResumeMeta` destructures unused `meta`. Use `const { meta: _meta, ...resumeData }` or omit via rest without binding `meta`. |
-| `config/openRouterModels.js` | 17 | `eqeqeq` | `value == null` → `value === null \|\| value === undefined` (keep the nullish check). |
-| `public/js/script.js` | 80 | `no-unused-vars` | Unused catch binding `e`. Use `catch {` or `catch (_e)`. |
-| `public/js/script.js` | 216 | `no-console` | Drop `console.error` in `handleError`, or route UI errors only through `addMessage`. |
-| `routes/api.js` | 5 | `no-unused-vars` | Remove unused `const logger = require('../config/logger')`. |
-| `test/instructions.test.js` | 68 | `no-useless-escape` | `/^[{\[]/` → `/^[{[]/`. |
+| File                         | Line | Rule                | Brief fix                                                                                                                         |
+| ---------------------------- | ---- | ------------------- | --------------------------------------------------------------------------------------------------------------------------------- |
+| `app.js`                     | 96   | `no-unused-vars`    | Express error handler must keep the fourth arg. Rename `next` to `_next`.                                                         |
+| `app.js`                     | 104  | `no-console`        | Replace `console.error(err.message)` with `logger.error`.                                                                         |
+| `app.js`                     | 106  | `no-console`        | Replace `console.error(err.stack)` with `logger.error`.                                                                           |
+| `config/context.js`          | 68   | `no-unused-vars`    | `stripResumeMeta` destructures unused `meta`. Use `const { meta: _meta, ...resumeData }` or omit via rest without binding `meta`. |
+| `config/openRouterModels.js` | 17   | `eqeqeq`            | `value == null` → `value === null \|\| value === undefined` (keep the nullish check).                                             |
+| `public/js/script.js`        | 80   | `no-unused-vars`    | Unused catch binding `e`. Use `catch {` or `catch (_e)`.                                                                          |
+| `public/js/script.js`        | 216  | `no-console`        | Drop `console.error` in `handleError`, or route UI errors only through `addMessage`.                                              |
+| `routes/api.js`              | 5    | `no-unused-vars`    | Remove unused `const logger = require('../config/logger')`.                                                                       |
+| `test/instructions.test.js`  | 68   | `no-useless-escape` | `/^[{\[]/` → `/^[{[]/`.                                                                                                           |
 
 If `no-console` is set to `['error', { allow: ['error'] }]`, the three `console.error` findings disappear and 6 findings remain. Prefer fixing the call sites so `no-console` can stay fully `error`.
 
 Strict-only extras (not in the 9):
 
-| File | Line | Rule | Brief fix |
-|------|------|------|-----------|
-| `bin/www` | 61, 85 | `prefer-template` | Use template literals for bind messages. |
-| `config/logger.js` | 33, 39, 73, 77 | `prefer-template` | Use template literals for log format strings and `LOG_DIR` paths. |
-| `middleware/index.js` | 37 | `prefer-template` | `` `${iv.toString('hex')}:${encrypted}` ``. |
-| `public/js/script.js` | 22 | `prefer-template` | `` `${newHeight}px` ``. |
-| `scripts/migrate-knowledge.js` | 34 | `prefer-const` | `existingDoc` is never reassigned. Moot if the script is deleted. |
-| `scripts/migrate-knowledge.js` | 43–44 | `object-shorthand` | `{ title, content, sortOrder }`. Moot if the script is deleted. |
+| File                           | Line           | Rule               | Brief fix                                                         |
+| ------------------------------ | -------------- | ------------------ | ----------------------------------------------------------------- |
+| `bin/www`                      | 61, 85         | `prefer-template`  | Use template literals for bind messages.                          |
+| `config/logger.js`             | 33, 39, 73, 77 | `prefer-template`  | Use template literals for log format strings and `LOG_DIR` paths. |
+| `middleware/index.js`          | 37             | `prefer-template`  | `` `${iv.toString('hex')}:${encrypted}` ``.                       |
+| `public/js/script.js`          | 22             | `prefer-template`  | `` `${newHeight}px` ``.                                           |
+| `scripts/migrate-knowledge.js` | 34             | `prefer-const`     | `existingDoc` is never reassigned. Moot if the script is deleted. |
+| `scripts/migrate-knowledge.js` | 43–44          | `object-shorthand` | `{ title, content, sortOrder }`. Moot if the script is deleted.   |
 
 ### Prettier dry-run
 
@@ -190,23 +190,23 @@ App JS census (excluding vendored client): 26 files, 2941 lines, **707** single-
 
 `prettier --check` on the tree (ignoring `node_modules`, `package-lock.json`, `packages/resume-master`, `logs`):
 
-| Options | Files that would change |
-|---------|-------------------------|
-| `printWidth: 80`, `singleQuote: true` | 35 |
-| `printWidth: 80`, `singleQuote: false` | 34 (`config/ui.js` already double-quoted) |
-| `printWidth: 100`, `singleQuote: true` | 35 |
-| `printWidth: 100`, `singleQuote: false` | 34 |
+| Options                                 | Files that would change                   |
+| --------------------------------------- | ----------------------------------------- |
+| `printWidth: 80`, `singleQuote: true`   | 35                                        |
+| `printWidth: 80`, `singleQuote: false`  | 34 (`config/ui.js` already double-quoted) |
+| `printWidth: 100`, `singleQuote: true`  | 35                                        |
+| `printWidth: 100`, `singleQuote: false` | 34                                        |
 
 JS-only rewrite cost (27 files including `bin/www`):
 
-| Options | JS files changed | Diff lines |
-|---------|------------------|------------|
-| width 80, single quotes, default trailing commas | 27 | 2885 |
-| width 80, double quotes | 26 | 4278 |
-| width 100, single quotes, default trailing commas | 27 | 2450 |
-| width 100, double quotes | 26 | 4049 |
-| width 100, single quotes, `trailingComma: es5` | 27 | 2376 |
-| width 100, single quotes, `trailingComma: none` | 26 | 1920 |
+| Options                                           | JS files changed | Diff lines |
+| ------------------------------------------------- | ---------------- | ---------- |
+| width 80, single quotes, default trailing commas  | 27               | 2885       |
+| width 80, double quotes                           | 26               | 4278       |
+| width 100, single quotes, default trailing commas | 27               | 2450       |
+| width 100, double quotes                          | 26               | 4049       |
+| width 100, single quotes, `trailingComma: es5`    | 27               | 2376       |
+| width 100, single quotes, `trailingComma: none`   | 26               | 1920       |
 
 EJS: Prettier has no parser for `views/*.ejs`. Markdown: Prettier would rewrite `config/instructions.md`.
 
@@ -237,18 +237,18 @@ Add `AGENTS.md` in Step 1 with these sections.
 - **Default / integration branch:** integration is `develop`; production is `main`. GitHub’s default branch is currently `main` (open question).
 - **Layout:**
 
-| Path | Role |
-|------|------|
-| `app.js` | Express app (Vercel entry) |
-| `bin/www` | Local HTTP server |
-| `config/` | Env validation, logger, context builder, UI strings, **chatbot** `instructions.md` |
-| `controllers/`, `routes/`, `middleware/`, `models/` | Request path and Mongo models |
-| `public/` | Browser CSS/JS |
-| `views/` | EJS templates |
-| `packages/resume-master/` | Vendored projection client |
-| `scripts/` | DB sync and legacy knowledge scripts |
-| `test/` | `node --test` suite |
-| `docs/` | Privacy copy and plans |
+| Path                                                | Role                                                                               |
+| --------------------------------------------------- | ---------------------------------------------------------------------------------- |
+| `app.js`                                            | Express app (Vercel entry)                                                         |
+| `bin/www`                                           | Local HTTP server                                                                  |
+| `config/`                                           | Env validation, logger, context builder, UI strings, **chatbot** `instructions.md` |
+| `controllers/`, `routes/`, `middleware/`, `models/` | Request path and Mongo models                                                      |
+| `public/`                                           | Browser CSS/JS                                                                     |
+| `views/`                                            | EJS templates                                                                      |
+| `packages/resume-master/`                           | Vendored projection client                                                         |
+| `scripts/`                                          | DB sync and legacy knowledge scripts                                               |
+| `test/`                                             | `node --test` suite                                                                |
+| `docs/`                                             | Privacy copy and plans                                                             |
 
 - **Commands:** `npm ci`, `npm test`, `npm start`, `npm run sync:db`, `npm run dev:vercel`. After lint lands: `npm run lint`, `npm run format`.
 
@@ -335,7 +335,7 @@ Each step is one commit, verified on Node 26 (`node -v` → `v26.x`). Do not sta
   - Apply the nine policy fixes in §4. No inline disables.
   - Verify: `npm run lint` exits 0; `npm test` exits 0.
 
-- [ ] **Step 7: Prettier format pass**
+- [x] **Step 7: Prettier format pass**
   - Add `"format": "prettier --write ."`.
   - Run the format script once. Do not reflow `config/instructions.md`.
   - Verify: `npx prettier --check .` exits 0; `npm run lint` and `npm test` still pass.
@@ -351,8 +351,8 @@ Each step is one commit, verified on Node 26 (`node -v` → `v26.x`). Do not sta
 ## 7. Appeals log
 
 | Date | Rule | File | Request | Decision | Decided by |
-|------|------|------|---------|----------|------------|
-| | | | | | |
+| ---- | ---- | ---- | ------- | -------- | ---------- |
+|      |      |      |         |          |            |
 
 ## 8. Open questions for Grant
 

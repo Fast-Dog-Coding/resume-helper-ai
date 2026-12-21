@@ -50,11 +50,13 @@ if (isVercel) {
 }
 
 if (process.env.MONGODB_CONNECTION) {
-  transports.push(new winston.transports.MongoDB({
-    db: process.env.MONGODB_CONNECTION,
-    collection: 'server_logs',
-    level: 'warn'
-  }));
+  transports.push(
+    new winston.transports.MongoDB({
+      db: process.env.MONGODB_CONNECTION,
+      collection: 'server_logs',
+      level: 'warn'
+    })
+  );
 }
 
 /**
@@ -69,13 +71,9 @@ const logger = winston.createLogger({
 });
 
 if (!isVercel) {
-  logger.exceptions.handle(
-    new winston.transports.File({ filename: LOG_DIR + 'exceptions.log' })
-  );
+  logger.exceptions.handle(new winston.transports.File({ filename: LOG_DIR + 'exceptions.log' }));
 
-  logger.rejections.handle(
-    new winston.transports.File({ filename: LOG_DIR + 'rejections.log' })
-  );
+  logger.rejections.handle(new winston.transports.File({ filename: LOG_DIR + 'rejections.log' }));
 } else {
   logger.exceptions.handle(new winston.transports.Console({ format: consoleLogFormat }));
   logger.rejections.handle(new winston.transports.Console({ format: consoleLogFormat }));

@@ -73,10 +73,14 @@ app.use((req, res, next) => {
   helmet.contentSecurityPolicy({
     directives: {
       defaultSrc: ["'self'"],
-      scriptSrc: ["'self'", `'nonce-${res.locals.cspNonce}'`, 'https://cdn.jsdelivr.net/npm/marked/marked.min.js'],
-      styleSrc: ["'self'", "'unsafe-inline'", "https://fonts.googleapis.com"],
-      imgSrc: ["'self'", "data:"],
-      fontSrc: ["'self'", "https://fonts.gstatic.com"],
+      scriptSrc: [
+        "'self'",
+        `'nonce-${res.locals.cspNonce}'`,
+        'https://cdn.jsdelivr.net/npm/marked/marked.min.js'
+      ],
+      styleSrc: ["'self'", "'unsafe-inline'", 'https://fonts.googleapis.com'],
+      imgSrc: ["'self'", 'data:'],
+      fontSrc: ["'self'", 'https://fonts.gstatic.com'],
       connectSrc: ["'self'"]
     }
   })(req, res, next);

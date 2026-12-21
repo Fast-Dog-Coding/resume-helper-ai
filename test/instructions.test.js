@@ -138,21 +138,29 @@ describe('concierge instructions', () => {
   test('the checked-in instructions do not teach field paths', () => {
     const text = fs.readFileSync(INSTRUCTIONS_PATH, 'utf8');
     const leaks = findInstructionFieldPaths(text);
-    assert.deepEqual(
-      leaks,
-      [],
-      `config/instructions.md teaches field paths: ${leaks.join(', ')}`
-    );
+    assert.deepEqual(leaks, [], `config/instructions.md teaches field paths: ${leaks.join(', ')}`);
   });
 
   test('personal questions are declined without facts, and work authorization stays answerable', () => {
     const text = fs.readFileSync(INSTRUCTIONS_PATH, 'utf8');
     assert.match(text, /Never mention field names, JSON keys, paths, or data structure/);
     assert.match(text, /Never cite a source in backticks or brackets/);
-    assert.match(text, /Citizenship, immigration, visa status, age, birth date, family, health, and similar personal questions are off limits/);
-    assert.match(text, /Decline politely, without restating any facts, and offer grant@fastdogcoding\.com/);
-    assert.match(text, /do not restate work authorization or any other facts, and offer grant@fastdogcoding\.com/);
-    assert.match(text, /Answer a direct question about work authorization only from the work-authorization facts/);
+    assert.match(
+      text,
+      /Citizenship, immigration, visa status, age, birth date, family, health, and similar personal questions are off limits/
+    );
+    assert.match(
+      text,
+      /Decline politely, without restating any facts, and offer grant@fastdogcoding\.com/
+    );
+    assert.match(
+      text,
+      /do not restate work authorization or any other facts, and offer grant@fastdogcoding\.com/
+    );
+    assert.match(
+      text,
+      /Answer a direct question about work authorization only from the work-authorization facts/
+    );
     assert.match(text, /A direct question about work authorization is not one of these questions/);
     assert.equal(text.includes('experience, and work authorization'), false);
     assert.equal(text.includes('basics.workAuthorization'), false);

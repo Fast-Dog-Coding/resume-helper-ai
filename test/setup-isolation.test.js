@@ -19,9 +19,13 @@ test('preload scrubs live env, sets a temp LOG_DIR, and blocks external fetch', 
     COOKIE_ENCRYPTION_KEY: 'live-dummy'
   };
 
-  const child = spawnSync(process.execPath, [
-    '--require', preload,
-    '-e', `
+  const child = spawnSync(
+    process.execPath,
+    [
+      '--require',
+      preload,
+      '-e',
+      `
       const fs = require('node:fs');
       const os = require('node:os');
       const keys = ${JSON.stringify(LIVE_ENV_KEYS)};
@@ -50,14 +54,16 @@ test('preload scrubs live env, sets a temp LOG_DIR, and blocks external fetch', 
         }));
       });
     `
-  ], {
-    encoding: 'utf8',
-    env: {
-      PATH: process.env.PATH,
-      HOME: process.env.HOME,
-      ...inherited
+    ],
+    {
+      encoding: 'utf8',
+      env: {
+        PATH: process.env.PATH,
+        HOME: process.env.HOME,
+        ...inherited
+      }
     }
-  });
+  );
 
   assert.equal(child.status, 0, child.stderr);
   const report = JSON.parse(child.stdout);

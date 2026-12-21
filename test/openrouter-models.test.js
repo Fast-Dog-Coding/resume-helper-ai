@@ -1,9 +1,6 @@
 const { describe, test } = require('node:test');
 const assert = require('node:assert/strict');
-const {
-  OPENROUTER_MODELS_FORMAT,
-  parseOpenRouterModels
-} = require('../config/openRouterModels');
+const { OPENROUTER_MODELS_FORMAT, parseOpenRouterModels } = require('../config/openRouterModels');
 
 const DEFAULT_MODELS = ['google/gemini-3.5-flash-lite'];
 const INVALID_JSON_MESSAGE = `${OPENROUTER_MODELS_FORMAT} The value is not valid JSON.`;
@@ -39,10 +36,10 @@ describe('parseOpenRouterModels', () => {
       parseOpenRouterModels('["google/gemini-3.5-flash-lite","openai/gpt-4.1-mini"]'),
       ['google/gemini-3.5-flash-lite', 'openai/gpt-4.1-mini']
     );
-    assert.deepEqual(
-      parseOpenRouterModels('["fixture/second","fixture/first"]'),
-      ['fixture/second', 'fixture/first']
-    );
+    assert.deepEqual(parseOpenRouterModels('["fixture/second","fixture/first"]'), [
+      'fixture/second',
+      'fixture/first'
+    ]);
   });
 
   test('invalid JSON gives a clear error', () => {

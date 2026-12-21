@@ -340,7 +340,7 @@ Each step is one commit, verified on Node 26 (`node -v` → `v26.x`). Do not sta
   - Run the format script once. Do not reflow `config/instructions.md`.
   - Verify: `npx prettier --check .` exits 0; `npm run lint` and `npm test` still pass.
 
-- [ ] **Step 8: CI workflow**
+- [x] **Step 8: CI workflow**
   - Add `.github/workflows/ci.yml`: Node from `.nvmrc`, `npm ci`, `npm run lint`, `npm test`. No secrets. No live API env.
   - Verify: workflow file has no secret references; local Node 26 sequence matches CI.
 

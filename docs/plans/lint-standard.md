@@ -295,7 +295,7 @@ Appeals process: record the rule, file, and reason in `docs/lint-rules.md`; Gran
 
 Each step is one commit, verified on Node 26 (`node -v` → `v26.x`). Do not start a later step until the previous one is green. Do not open a PR without Grant’s approval.
 
-- [ ] **Step 1: Add `AGENTS.md`**
+- [x] **Step 1: Add `AGENTS.md`**
   - Write the sections in §5.
   - Verify: file exists; `config/instructions.md` unchanged; `npm test` still 38/38.
 

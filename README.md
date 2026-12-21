@@ -15,7 +15,7 @@ This application was built to showcase Grant's skills in using emerging technolo
 ## How to Run Your Own Version
 1. Clone the repository to your local machine.
 2. Navigate to the project directory.
-3. Install dependencies by running `npm install`.
+3. Install dependencies by running `npm ci`.
 4. Create an `.env` file in the project root. See `.env.sample` for a template and the [Required Environment Variables](#required-environment-variables) section below.
     - You will need an [OpenRouter](https://openrouter.ai/) developer account and a MongoDB cluster.
 5. Start the application by running `npm start`.

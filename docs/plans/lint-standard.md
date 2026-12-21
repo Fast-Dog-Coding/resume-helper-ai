@@ -316,7 +316,7 @@ Each step is one commit, verified on Node 26 (`node -v` → `v26.x`). Do not sta
   - Skip dotenv during tests (`DOTENV_CONFIG_PATH` to a missing file, or load dotenv only when `NODE_ENV !== 'test'`).
   - Verify on Node 26: `npm test` passes with a dummy `.env` present **and** with dummy production-like shell vars; a fetch guard reports zero external URLs; no Mongo DNS lookup; `logs/` is not written in the repo root.
 
-- [ ] **Step 4: Cleanup (after Grant answers §8)**
+- [x] **Step 4: Cleanup (after Grant answers §8)**
   - Delete obsolete scripts only if Grant agrees.
   - Drop unused direct `mongodb` only if Grant agrees.
   - Untrack or refresh `.idea` only if Grant agrees.

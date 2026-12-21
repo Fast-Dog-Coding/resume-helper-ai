@@ -98,7 +98,7 @@ app.use((req, res, next) => {
 });
 
 // Error handler
-app.use((err, req, res, next) => {
+app.use((err, req, res, _next) => {
   const status = err.status || constants.HTTP_STATUS_INTERNAL_SERVER_ERROR;
   const serverError = status >= constants.HTTP_STATUS_INTERNAL_SERVER_ERROR;
   // 4xx text is part of the client contract (bad JSON, 404, moderation).
@@ -106,9 +106,9 @@ app.use((err, req, res, next) => {
   const publicMessage = serverError ? 'Internal server error' : err.message;
 
   if (serverError) {
-    console.error(err.message);
+    logger.error(err.message);
     if (err.stack) {
-      console.error(err.stack);
+      logger.error(err.stack);
     }
   }
 

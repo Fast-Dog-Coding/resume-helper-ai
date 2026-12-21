@@ -2,7 +2,6 @@ const express = require('express');
 const api = express.Router();
 const { getThreadId, setThreadId } = require('../middleware');
 const { processChat } = require('../controllers/assistant');
-const logger = require('../config/logger');
 
 /*
  * Handlers for path: /api/

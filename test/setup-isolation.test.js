@@ -1,7 +1,6 @@
 const { test } = require('node:test');
 const assert = require('node:assert/strict');
 const { spawnSync } = require('node:child_process');
-const os = require('node:os');
 const path = require('node:path');
 
 const { LIVE_ENV_KEYS } = require('./setup-isolation');

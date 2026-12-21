@@ -47,7 +47,10 @@ global.fetch = async function isolatedFetch(input, init) {
   try {
     host = requestHost(input);
   } catch (error) {
-    throw new Error(`Test isolation blocked a network request with an unreadable URL (${error.message}).`);
+    throw new Error(
+      `Test isolation blocked a network request with an unreadable URL (${error.message}).`,
+      { cause: error }
+    );
   }
   if (!LOCAL_HOSTS.has(host)) {
     const target = host || '(no host)';

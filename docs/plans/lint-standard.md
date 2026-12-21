@@ -331,7 +331,7 @@ Each step is one commit, verified on Node 26 (`node -v` → `v26.x`). Do not sta
   - Add `"lint": "eslint . --max-warnings=0"`.
   - Verify: `npm run lint` fails with the known findings only; no warnings.
 
-- [ ] **Step 6: Fix ESLint findings**
+- [x] **Step 6: Fix ESLint findings**
   - Apply the nine policy fixes in §4. No inline disables.
   - Verify: `npm run lint` exits 0; `npm test` exits 0.
 

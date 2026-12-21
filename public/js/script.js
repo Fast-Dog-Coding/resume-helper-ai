@@ -77,7 +77,7 @@
           try {
             const data = await response.json();
             errorMsg = data.error || data.message || errorMsg;
-          } catch (e) {
+          } catch {
             // keep default if not json
           }
           throw new Error(errorMsg);
@@ -213,7 +213,6 @@
    * @param {Error} error - The error object.
    */
   function handleError(error) {
-    console.error('Error:', error);
     let msg = 'Sorry, an error occurred. Please try again.';
     if (error.message && error.message.includes('violated moderation policies')) {
       msg = "I can't help with that.";

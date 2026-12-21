@@ -65,7 +65,7 @@ function findInstructionFieldPaths(text) {
     }
     // JSON snippets cited as code. Boundary markers also start with `[`
     // but they are prose, with spaces and no quotes.
-    if (/^[{\[]/.test(inner) && /["':]/.test(inner)) {
+    if (/^[{[]/.test(inner) && /["':]/.test(inner)) {
       add(`\`${inner}\``);
     }
   }

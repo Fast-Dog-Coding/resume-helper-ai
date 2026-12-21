@@ -65,7 +65,7 @@ function resolveNow(now) {
  * @returns {object}
  */
 function stripResumeMeta(projected) {
-    const { meta, ...resumeData } = projected;
+    const { meta: _meta, ...resumeData } = projected;
     return resumeData;
 }
 

@@ -50,11 +50,11 @@ describe('processChat completion request', () => {
     });
 
     assert.equal(requests.length, 1);
-    assert.deepEqual(requests[0].messages, [
-      ...history,
-      { role: 'user', content: 'Who led it?' }
-    ]);
+    assert.deepEqual(requests[0].messages, [...history, { role: 'user', content: 'Who led it?' }]);
     assert.equal(requests[0].model, 'google/gemini-3.5-flash-lite');
-    assert.deepEqual(requests[0].models, ['google/gemini-3.5-flash-lite', 'fixture/fallback-model']);
+    assert.deepEqual(requests[0].models, [
+      'google/gemini-3.5-flash-lite',
+      'fixture/fallback-model'
+    ]);
   });
 });

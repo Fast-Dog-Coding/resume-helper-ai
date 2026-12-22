@@ -14,7 +14,7 @@ const OPENROUTER_MODELS_FORMAT =
 function parseOpenRouterModels(raw) {
   const value = arguments.length === 0 ? process.env.OPENROUTER_MODELS : raw;
 
-  if (value == null || value === '') {
+  if (value === null || value === undefined || value === '') {
     return DEFAULT_OPENROUTER_MODELS.slice();
   }
 
@@ -37,9 +37,11 @@ function parseOpenRouterModels(raw) {
  * @returns {boolean}
  */
 function isNonEmptyStringArray(value) {
-  return Array.isArray(value)
-    && value.length > 0
-    && value.every((item) => typeof item === 'string' && item.trim() !== '');
+  return (
+    Array.isArray(value) &&
+    value.length > 0 &&
+    value.every((item) => typeof item === 'string' && item.trim() !== '')
+  );
 }
 
 module.exports = {

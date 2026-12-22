@@ -26,22 +26,22 @@ flowchart LR
 
 ## Where to deploy what
 
-| Workload | Host | Notes |
-|----------|------|-------|
-| Next.js marketing / app sites | **Vercel** | First-class support; preview deploys, rollback, edge |
-| Small Node APIs (Express, etc.) | **Vercel** | Export app from `app.js`; static files in `public/` |
-| Static sites / SPAs | **Vercel** | Build output or `public/` |
-| Databases | **External** | MongoDB Atlas, Neon, Supabase — not on Vercel |
-| LLM / email / payments | **External** | OpenRouter, Resend, Stripe, etc. |
-| Rate limiting at scale | **Vercel WAF (Pro)** or **Upstash** | In-memory limits are per serverless instance |
-| Docker / long workers / WebSockets | **Railway or Render** | Secondary host for edge cases only |
+| Workload                           | Host                                | Notes                                                |
+| ---------------------------------- | ----------------------------------- | ---------------------------------------------------- |
+| Next.js marketing / app sites      | **Vercel**                          | First-class support; preview deploys, rollback, edge |
+| Small Node APIs (Express, etc.)    | **Vercel**                          | Export app from `app.js`; static files in `public/`  |
+| Static sites / SPAs                | **Vercel**                          | Build output or `public/`                            |
+| Databases                          | **External**                        | MongoDB Atlas, Neon, Supabase — not on Vercel        |
+| LLM / email / payments             | **External**                        | OpenRouter, Resend, Stripe, etc.                     |
+| Rate limiting at scale             | **Vercel WAF (Pro)** or **Upstash** | In-memory limits are per serverless instance         |
+| Docker / long workers / WebSockets | **Railway or Render**               | Secondary host for edge cases only                   |
 
 ## Vercel plan guidance
 
-| Plan | When to use |
-|------|-------------|
-| **Hobby** | Experiments, previews; avoid production LLM chat (short timeouts) |
-| **Pro ($20/mo/seat)** | Production sites, chat APIs, custom domains, better logs |
+| Plan                  | When to use                                                       |
+| --------------------- | ----------------------------------------------------------------- |
+| **Hobby**             | Experiments, previews; avoid production LLM chat (short timeouts) |
+| **Pro ($20/mo/seat)** | Production sites, chat APIs, custom domains, better logs          |
 
 One Pro seat is a reasonable default for a portfolio site, Candidate Concierge, and a few small APIs.
 
@@ -67,9 +67,9 @@ For background jobs that still fit serverless, prefer [Inngest](https://www.inng
 
 ## Project-specific docs
 
-| Project | Deployment doc |
-|---------|----------------|
-| Candidate Concierge | [DEPLOYMENT.md](DEPLOYMENT.md) |
+| Project                           | Deployment doc                                |
+| --------------------------------- | --------------------------------------------- |
+| Candidate Concierge               | [DEPLOYMENT.md](DEPLOYMENT.md)                |
 | Fast Dog Coding website (Next.js) | Add `DEPLOYMENT.md` when that repo is created |
 
 ## Rollout order

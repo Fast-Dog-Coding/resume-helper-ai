@@ -76,7 +76,7 @@ async function processChat(threadId, newContent, deps = {}) {
     const request = {
       model: models[0],
       models,
-      messages: thread.messages.map(m => ({ role: m.role, content: m.content }))
+      messages: thread.messages.map((m) => ({ role: m.role, content: m.content }))
     };
     const completion = await client.chat.completions.create(request);
 
@@ -88,8 +88,7 @@ async function processChat(threadId, newContent, deps = {}) {
     await thread.save();
 
     // Return the array to the frontend, but hide the massive System prompt block
-    return thread.messages.filter(m => m.role !== 'system');
-
+    return thread.messages.filter((m) => m.role !== 'system');
   } catch (error) {
     // OpenAI SDK APIError subclasses are rethrown unchanged. Express reads
     // error.status to choose 4xx vs 5xx and only publishes 4xx messages.

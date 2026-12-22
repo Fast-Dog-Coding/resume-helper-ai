@@ -6,7 +6,7 @@ const os = require('node:os');
 const path = require('node:path');
 
 // Winston adds a console transport outside production, which would also print
-// upstream errors. Production here keeps console.error reserved for the handler.
+// upstream errors. Production here keeps the handler on logger.error.
 process.env.NODE_ENV = 'production';
 process.env.LOG_LEVEL = 'error';
 process.env.LOG_DIR = fs.mkdtempSync(path.join(os.tmpdir(), 'concierge-logs-'));
@@ -39,34 +39,40 @@ const { clearResumeCache } = require('../config/context');
 const UPSTREAM_BODY = '<html>UPSTREAM-SECRET-BODY';
 const GENERIC_ERROR = 'Internal server error';
 
-function request(baseUrl, { method = 'POST', path: requestPath = '/api/ask-assistant', body, headers = {} }) {
+function request(
+  baseUrl,
+  { method = 'POST', path: requestPath = '/api/ask-assistant', body, headers = {} }
+) {
   const payload = body === undefined ? null : Buffer.from(body);
   const url = new URL(requestPath, baseUrl);
 
   return new Promise((resolve, reject) => {
-    const req = http.request({
-      hostname: url.hostname,
-      port: url.port,
-      path: `${url.pathname}${url.search}`,
-      method,
-      headers: {
-        ...headers,
-        ...(payload ? { 'content-length': payload.length } : {})
-      }
-    }, (res) => {
-      const chunks = [];
-      res.on('data', (chunk) => chunks.push(chunk));
-      res.on('end', () => {
-        const raw = Buffer.concat(chunks).toString('utf8');
-        let json;
-        try {
-          json = JSON.parse(raw);
-        } catch {
-          json = undefined;
+    const req = http.request(
+      {
+        hostname: url.hostname,
+        port: url.port,
+        path: `${url.pathname}${url.search}`,
+        method,
+        headers: {
+          ...headers,
+          ...(payload ? { 'content-length': payload.length } : {})
         }
-        resolve({ status: res.statusCode, headers: res.headers, raw, json });
-      });
-    });
+      },
+      (res) => {
+        const chunks = [];
+        res.on('data', (chunk) => chunks.push(chunk));
+        res.on('end', () => {
+          const raw = Buffer.concat(chunks).toString('utf8');
+          let json;
+          try {
+            json = JSON.parse(raw);
+          } catch {
+            json = undefined;
+          }
+          resolve({ status: res.statusCode, headers: res.headers, raw, json });
+        });
+      }
+    );
     req.on('error', reject);
     req.end(payload || undefined);
   });
@@ -145,7 +151,7 @@ describe('API error handler', { concurrency: false }, () => {
 
   test('hides a malformed successful upstream body behind a generic 500', async () => {
     const fetchCalls = installMalformedUpstream();
-    const errorLog = mock.method(console, 'error', () => {});
+    const errorLog = mock.method(logger, 'error', () => {});
     try {
       const response = await request(baseUrl, {
         body: JSON.stringify({ content: 'What did Northwater ship?' }),
@@ -172,7 +178,7 @@ describe('API error handler', { concurrency: false }, () => {
 
   test('hides the upstream body for case-variant API paths', async () => {
     const fetchCalls = installMalformedUpstream();
-    const errorLog = mock.method(console, 'error', () => {});
+    const errorLog = mock.method(logger, 'error', () => {});
     try {
       for (const requestPath of ['/API/ask-assistant', '/Api/ask-assistant']) {
         clearResumeCache();
@@ -213,7 +219,7 @@ describe('API error handler', { concurrency: false }, () => {
       throw error;
     };
 
-    const errorLog = mock.method(console, 'error', () => {});
+    const errorLog = mock.method(logger, 'error', () => {});
     try {
       const response = await request(baseUrl, {
         body: JSON.stringify({ content: 'Hello from Northwater' }),
@@ -295,7 +301,7 @@ describe('API error handler', { concurrency: false }, () => {
       throw new Error(secret);
     };
 
-    const errorLog = mock.method(console, 'error', () => {});
+    const errorLog = mock.method(logger, 'error', () => {});
     try {
       const response = await request(baseUrl, { method: 'GET', path: '/privacy' });
       const logged = loggedText(errorLog);
@@ -339,7 +345,7 @@ describe('API error handler', { concurrency: false }, () => {
       throw new Error(secret);
     };
 
-    const errorLog = mock.method(console, 'error', () => {});
+    const errorLog = mock.method(logger, 'error', () => {});
     try {
       const response = await request(baseUrl, { method: 'GET', path: '/privacy' });
 

@@ -57,31 +57,37 @@ const { APIError, AuthenticationError, InternalServerError } = require('openai')
 const { createClient, processChat } = require('../controllers/assistant');
 
 function completionResponse(content) {
-  return new Response(JSON.stringify({
-    id: 'chatcmpl-fixture',
-    object: 'chat.completion',
-    created: 1700000000,
-    model: 'google/gemini-3.5-flash-lite',
-    choices: [
-      {
-        index: 0,
-        message: { role: 'assistant', content },
-        finish_reason: 'stop'
-      }
-    ]
-  }), {
-    status: 200,
-    headers: { 'content-type': 'application/json' }
-  });
+  return new Response(
+    JSON.stringify({
+      id: 'chatcmpl-fixture',
+      object: 'chat.completion',
+      created: 1700000000,
+      model: 'google/gemini-3.5-flash-lite',
+      choices: [
+        {
+          index: 0,
+          message: { role: 'assistant', content },
+          finish_reason: 'stop'
+        }
+      ]
+    }),
+    {
+      status: 200,
+      headers: { 'content-type': 'application/json' }
+    }
+  );
 }
 
 function errorResponse(status, message, type) {
-  return new Response(JSON.stringify({
-    error: { message, type, code: type }
-  }), {
-    status,
-    headers: { 'content-type': 'application/json' }
-  });
+  return new Response(
+    JSON.stringify({
+      error: { message, type, code: type }
+    }),
+    {
+      status,
+      headers: { 'content-type': 'application/json' }
+    }
+  );
 }
 
 function requestJson(baseUrl, body) {
@@ -89,28 +95,31 @@ function requestJson(baseUrl, body) {
   const url = new URL('/api/ask-assistant', baseUrl);
 
   return new Promise((resolve, reject) => {
-    const req = http.request({
-      hostname: url.hostname,
-      port: url.port,
-      path: url.pathname,
-      method: 'POST',
-      headers: {
-        'content-type': 'application/json',
-        'content-length': Buffer.byteLength(payload)
-      }
-    }, (res) => {
-      const chunks = [];
-      res.on('data', (chunk) => chunks.push(chunk));
-      res.on('end', () => {
-        const raw = Buffer.concat(chunks).toString('utf8');
-        resolve({
-          status: res.statusCode,
-          headers: res.headers,
-          raw,
-          json: JSON.parse(raw)
+    const req = http.request(
+      {
+        hostname: url.hostname,
+        port: url.port,
+        path: url.pathname,
+        method: 'POST',
+        headers: {
+          'content-type': 'application/json',
+          'content-length': Buffer.byteLength(payload)
+        }
+      },
+      (res) => {
+        const chunks = [];
+        res.on('data', (chunk) => chunks.push(chunk));
+        res.on('end', () => {
+          const raw = Buffer.concat(chunks).toString('utf8');
+          resolve({
+            status: res.statusCode,
+            headers: res.headers,
+            raw,
+            json: JSON.parse(raw)
+          });
         });
-      });
-    });
+      }
+    );
     req.on('error', reject);
     req.end(payload);
   });
@@ -239,14 +248,15 @@ describe('OpenAI SDK 7 chat path', { concurrency: false }, () => {
     });
 
     await assert.rejects(
-      () => processChat('thread-northwater', 'What did Northwater ship?', {
-        ThreadModel: {
-          async findOne() {
-            return thread;
-          }
-        },
-        client
-      }),
+      () =>
+        processChat('thread-northwater', 'What did Northwater ship?', {
+          ThreadModel: {
+            async findOne() {
+              return thread;
+            }
+          },
+          client
+        }),
       (error) => {
         assert.ok(error instanceof InternalServerError);
         assert.ok(error instanceof APIError);

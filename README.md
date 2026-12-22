@@ -3,9 +3,11 @@
 Ask an AI about Grant's skills and work experience.
 
 ## Overview
+
 The Candidate Concierge is a simple web application that allows users to query an AI about Grant Lindsay's resume and work experience. The concierge uses an AI (LLM) and displays the responses in a chat-like interface.
 
 ## Purpose
+
 This application was built to showcase Grant's skills in using emerging technologies, such as AI, and to demonstrate his ability to create interactive, full-stack web applications.
 
 ## How to Use
@@ -13,11 +15,12 @@ This application was built to showcase Grant's skills in using emerging technolo
 [Try it for yourself](https://candidate-concierge.fastdogcoding.com/).
 
 ## How to Run Your Own Version
+
 1. Clone the repository to your local machine.
 2. Navigate to the project directory.
-3. Install dependencies by running `npm install`.
+3. Install dependencies by running `npm ci`.
 4. Create an `.env` file in the project root. See `.env.sample` for a template and the [Required Environment Variables](#required-environment-variables) section below.
-    - You will need an [OpenRouter](https://openrouter.ai/) developer account and a MongoDB cluster.
+   - You will need an [OpenRouter](https://openrouter.ai/) developer account and a MongoDB cluster.
 5. Start the application by running `npm start`.
 6. Open your web browser and navigate to `http://localhost:3100` to access the chatbot interface.
 
@@ -25,28 +28,28 @@ This application was built to showcase Grant's skills in using emerging technolo
 
 The app validates required variables at startup and will exit if any are missing.
 
-| Variable | Purpose |
-|----------|---------|
-| `APP_TITLE` | Application name sent to OpenRouter |
-| `APP_HTTP_REFERER` | HTTP referer sent to OpenRouter |
-| `OPENROUTER_API_KEY` | OpenRouter API key |
-| `OPENROUTER_BASE_URL` | OpenRouter API base URL |
-| `OPENROUTER_MODELS` | JSON array of model IDs. Defaults to `["google/gemini-3.5-flash-lite"]` when unset (e.g. `["google/gemini-3.5-flash-lite","openai/gpt-4.1-mini"]`). An invalid value stops startup. |
-| `MONGODB_CONNECTION` | MongoDB connection string |
-| `MONGODB_DB_NAME` | MongoDB database name |
-| `RESUME_API_KEY` | Bearer token for the resume-master projection (`concierge` client policy) |
-| `COOKIE_ENCRYPTION_KEY` | 32-byte hex string for encrypting thread cookies |
-| `RATE_LIMIT_WINDOW_MS` | Rate limit window in milliseconds |
-| `RATE_LIMIT_AMOUNT` | Max requests per window per IP |
-| `RATE_LIMIT_PROXY` | Number of proxies between user and server |
+| Variable                | Purpose                                                                                                                                                                             |
+| ----------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `APP_TITLE`             | Application name sent to OpenRouter                                                                                                                                                 |
+| `APP_HTTP_REFERER`      | HTTP referer sent to OpenRouter                                                                                                                                                     |
+| `OPENROUTER_API_KEY`    | OpenRouter API key                                                                                                                                                                  |
+| `OPENROUTER_BASE_URL`   | OpenRouter API base URL                                                                                                                                                             |
+| `OPENROUTER_MODELS`     | JSON array of model IDs. Defaults to `["google/gemini-3.5-flash-lite"]` when unset (e.g. `["google/gemini-3.5-flash-lite","openai/gpt-4.1-mini"]`). An invalid value stops startup. |
+| `MONGODB_CONNECTION`    | MongoDB connection string                                                                                                                                                           |
+| `MONGODB_DB_NAME`       | MongoDB database name                                                                                                                                                               |
+| `RESUME_API_KEY`        | Bearer token for the resume-master projection (`concierge` client policy)                                                                                                           |
+| `COOKIE_ENCRYPTION_KEY` | 32-byte hex string for encrypting thread cookies                                                                                                                                    |
+| `RATE_LIMIT_WINDOW_MS`  | Rate limit window in milliseconds                                                                                                                                                   |
+| `RATE_LIMIT_AMOUNT`     | Max requests per window per IP                                                                                                                                                      |
+| `RATE_LIMIT_PROXY`      | Number of proxies between user and server                                                                                                                                           |
 
 Optional: `LOG_LEVEL` (default `info`), `LOG_DIR` (default `logs/`), `PORT` (default `3100`), `NODE_ENV`.
 
 Optional resume-projection overrides:
 
-| Variable | Purpose |
-|----------|---------|
-| `RESUME_SERVICE_URL` | Projection service origin. Defaults to `https://resume-master-nu.vercel.app` |
+| Variable              | Purpose                                                                                      |
+| --------------------- | -------------------------------------------------------------------------------------------- |
+| `RESUME_SERVICE_URL`  | Projection service origin. Defaults to `https://resume-master-nu.vercel.app`                 |
 | `RESUME_CACHE_TTL_MS` | In-memory TTL for the projected resume on a warm instance. Defaults to `900000` (15 minutes) |
 
 The Node client is vendored at `packages/resume-master` (`@fastdogcoding/resume-master`) so Vercel can install it without a private npm registry. After editing `config/instructions.md`, run `npm run sync:db` to upsert `concierge_instructions`, delete legacy Knowledge documents other than the STAR file, and clear cached chat threads.
@@ -59,14 +62,15 @@ For Fast Dog Coding’s default hosting choices across projects, see [HOSTING.md
 
 ### Local development
 
-| Command | Description |
-|---------|-------------|
-| `npm start` | Express server on port 3100 |
-| `npm run dev:vercel` | Simulate Vercel serverless locally (`npx vercel dev`; run `npx vercel login` once) |
-| `npm test` | Unit tests for the projection client, context builder, chat input validation, OpenRouter model configuration, and the OpenAI SDK 7 chat path (mocked HTTP, no API key) |
-| `npm run sync:db` | Upsert instructions and drop legacy knowledge documents |
+| Command              | Description                                                                                                                                                            |
+| -------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `npm start`          | Express server on port 3100                                                                                                                                            |
+| `npm run dev:vercel` | Simulate Vercel serverless locally (`npx vercel dev`; run `npx vercel login` once)                                                                                     |
+| `npm test`           | Unit tests for the projection client, context builder, chat input validation, OpenRouter model configuration, and the OpenAI SDK 7 chat path (mocked HTTP, no API key) |
+| `npm run sync:db`    | Upsert instructions and drop legacy knowledge documents                                                                                                                |
 
 ## Technologies Used
+
 - **Frontend:** HTML, CSS, JavaScript, and [marked.js](https://marked.js.org/) for Markdown rendering
 - **Views:** [EJS](https://ejs.co/) templates served by [Express](https://expressjs.com/)
 - **Backend:** Node.js with Express
@@ -78,6 +82,7 @@ For Fast Dog Coding’s default hosting choices across projects, see [HOSTING.md
 - **API client:** Fetch API for frontend requests to the backend
 
 ## Features
+
 - Chat interface with conversation history persisted per browser session
 - Resume projection (JSON) and the STAR interview document injected into the system prompt
 - Markdown-formatted assistant responses
@@ -89,11 +94,13 @@ For Fast Dog Coding’s default hosting choices across projects, see [HOSTING.md
 ## Future Improvements
 
 See [ROADMAP.md](ROADMAP.md) for the full list. Highlights include:
+
 - Expanding the knowledge base (courses, dates, content descriptions)
 - Adding unit tests for core logic
 - Expanded error handling and documentation
 
 ## Feedback
+
 If you have any feedback or suggestions for improvement, please feel free to reach out to the author, Grant Lindsay, at [grant@fastdogcoding.com](mailto:grant@fastdogcoding.com).
 
 Copyright © 2024–2026 Fast Dog Coding, LLC.

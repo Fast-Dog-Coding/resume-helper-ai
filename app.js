@@ -1,4 +1,9 @@
-require('dotenv').config();
+// npm test sets NODE_ENV=test before this file loads so a developer .env
+// cannot fill keys the suite left unset. The test preload also points
+// DOTENV_CONFIG_PATH at a missing file for suites that set NODE_ENV later.
+if (process.env.NODE_ENV !== 'test') {
+  require('dotenv').config();
+}
 const { constants } = require('node:http2');
 const crypto = require('crypto');
 const createError = require('http-errors');
@@ -68,10 +73,14 @@ app.use((req, res, next) => {
   helmet.contentSecurityPolicy({
     directives: {
       defaultSrc: ["'self'"],
-      scriptSrc: ["'self'", `'nonce-${res.locals.cspNonce}'`, 'https://cdn.jsdelivr.net/npm/marked/marked.min.js'],
-      styleSrc: ["'self'", "'unsafe-inline'", "https://fonts.googleapis.com"],
-      imgSrc: ["'self'", "data:"],
-      fontSrc: ["'self'", "https://fonts.gstatic.com"],
+      scriptSrc: [
+        "'self'",
+        `'nonce-${res.locals.cspNonce}'`,
+        'https://cdn.jsdelivr.net/npm/marked/marked.min.js'
+      ],
+      styleSrc: ["'self'", "'unsafe-inline'", 'https://fonts.googleapis.com'],
+      imgSrc: ["'self'", 'data:'],
+      fontSrc: ["'self'", 'https://fonts.gstatic.com'],
       connectSrc: ["'self'"]
     }
   })(req, res, next);
@@ -93,7 +102,7 @@ app.use((req, res, next) => {
 });
 
 // Error handler
-app.use((err, req, res, next) => {
+app.use((err, req, res, _next) => {
   const status = err.status || constants.HTTP_STATUS_INTERNAL_SERVER_ERROR;
   const serverError = status >= constants.HTTP_STATUS_INTERNAL_SERVER_ERROR;
   // 4xx text is part of the client contract (bad JSON, 404, moderation).
@@ -101,9 +110,9 @@ app.use((err, req, res, next) => {
   const publicMessage = serverError ? 'Internal server error' : err.message;
 
   if (serverError) {
-    console.error(err.message);
+    logger.error(err.message);
     if (err.stack) {
-      console.error(err.stack);
+      logger.error(err.stack);
     }
   }
 

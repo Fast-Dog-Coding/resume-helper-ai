@@ -21,7 +21,7 @@ function validateEnvVariables() {
     'RATE_LIMIT_WINDOW_MS',
     'RATE_LIMIT_PROXY'
   ];
-  const missingEnvVars = requiredEnv.filter(envVar => !process.env[envVar]);
+  const missingEnvVars = requiredEnv.filter((envVar) => !process.env[envVar]);
 
   if (missingEnvVars.length > 0) {
     logger.error(`Missing required environment variables: ${missingEnvVars.join(', ')}`);

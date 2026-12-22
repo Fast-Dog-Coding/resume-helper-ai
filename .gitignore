@@ -214,6 +214,9 @@ fabric.properties
 .DS_Store
 tmp/
 
+# WebStorm / IntelliJ project files (untracked; local IDE state only).
+.idea/
+
 # Project-specific: legacy private knowledge markdown.
 # System instructions are versioned in config/instructions.md.
 # Resume facts are projected by resume-master; do not commit data/.

@@ -43,24 +43,24 @@ npm run dev:vercel
 
 In Vercel → Project → **Settings → Environment Variables**, add every required variable from [`.env.sample`](.env.sample). Apply to **Production** and **Preview** as needed.
 
-| Variable | Production value notes |
-|----------|------------------------|
-| `APP_TITLE` | e.g. `Candidate Concierge` |
-| `APP_HTTP_REFERER` | Production URL, e.g. `https://candidate-concierge.fastdogcoding.com` |
-| `OPENROUTER_API_KEY` | From OpenRouter dashboard |
-| `OPENROUTER_BASE_URL` | `https://openrouter.ai/api/v1` |
-| `OPENROUTER_MODELS` | JSON array. Defaults to `["google/gemini-3.5-flash-lite"]` when unset. Example: `["google/gemini-3.5-flash-lite","openai/gpt-4.1-mini"]` |
-| `MONGODB_CONNECTION` | Atlas connection string |
-| `MONGODB_DB_NAME` | Database name |
-| `RESUME_API_KEY` | Required. Bearer token for the resume-master `concierge` projection |
-| `RESUME_SERVICE_URL` | Optional. Defaults to `https://resume-master-nu.vercel.app` |
-| `RESUME_CACHE_TTL_MS` | Optional. In-memory projection cache TTL in milliseconds. Defaults to `900000` (15 minutes) |
-| `COOKIE_ENCRYPTION_KEY` | 32-byte hex string (generate once; keep stable across deploys) |
-| `RATE_LIMIT_WINDOW_MS` | `300000` |
-| `RATE_LIMIT_AMOUNT` | `20` |
-| `RATE_LIMIT_PROXY` | `1` (Vercel is one proxy hop) |
-| `NODE_ENV` | `production` |
-| `LOG_LEVEL` | `info` (optional) |
+| Variable                | Production value notes                                                                                                                   |
+| ----------------------- | ---------------------------------------------------------------------------------------------------------------------------------------- |
+| `APP_TITLE`             | e.g. `Candidate Concierge`                                                                                                               |
+| `APP_HTTP_REFERER`      | Production URL, e.g. `https://candidate-concierge.fastdogcoding.com`                                                                     |
+| `OPENROUTER_API_KEY`    | From OpenRouter dashboard                                                                                                                |
+| `OPENROUTER_BASE_URL`   | `https://openrouter.ai/api/v1`                                                                                                           |
+| `OPENROUTER_MODELS`     | JSON array. Defaults to `["google/gemini-3.5-flash-lite"]` when unset. Example: `["google/gemini-3.5-flash-lite","openai/gpt-4.1-mini"]` |
+| `MONGODB_CONNECTION`    | Atlas connection string                                                                                                                  |
+| `MONGODB_DB_NAME`       | Database name                                                                                                                            |
+| `RESUME_API_KEY`        | Required. Bearer token for the resume-master `concierge` projection                                                                      |
+| `RESUME_SERVICE_URL`    | Optional. Defaults to `https://resume-master-nu.vercel.app`                                                                              |
+| `RESUME_CACHE_TTL_MS`   | Optional. In-memory projection cache TTL in milliseconds. Defaults to `900000` (15 minutes)                                              |
+| `COOKIE_ENCRYPTION_KEY` | 32-byte hex string (generate once; keep stable across deploys)                                                                           |
+| `RATE_LIMIT_WINDOW_MS`  | `300000`                                                                                                                                 |
+| `RATE_LIMIT_AMOUNT`     | `20`                                                                                                                                     |
+| `RATE_LIMIT_PROXY`      | `1` (Vercel is one proxy hop)                                                                                                            |
+| `NODE_ENV`              | `production`                                                                                                                             |
+| `LOG_LEVEL`             | `info` (optional)                                                                                                                        |
 
 Vercel sets `VERCEL=1` automatically — the app uses this to skip file-based logging.
 
@@ -116,12 +116,12 @@ Use the Vercel preview URL first, then production after domain cutover.
 
 ### Troubleshooting
 
-| Symptom | Likely cause |
-|---------|----------------|
-| 504 / timeout on chat | Increase `maxDuration`; upgrade to Pro |
-| MongoDB connection error | Atlas Network Access blocking Vercel IPs |
-| Missing env at startup | Check all variables in Vercel settings |
-| Styles/scripts 404 | Ensure files are under `public/` (Vercel ignores `express.static()`) |
+| Symptom                            | Likely cause                                                            |
+| ---------------------------------- | ----------------------------------------------------------------------- |
+| 504 / timeout on chat              | Increase `maxDuration`; upgrade to Pro                                  |
+| MongoDB connection error           | Atlas Network Access blocking Vercel IPs                                |
+| Missing env at startup             | Check all variables in Vercel settings                                  |
+| Styles/scripts 404                 | Ensure files are under `public/` (Vercel ignores `express.static()`)    |
 | Rate limit too aggressive per user | In-memory limiter is per-instance; consider Upstash or Vercel WAF later |
 
 ## 4. Custom domain
@@ -163,9 +163,9 @@ After the soak period:
 
 ## Local development
 
-| Command | Use case |
-|---------|----------|
-| `npm start` | Local Express server on port 3100 (`bin/www`) |
-| `npm run dev:vercel` | Simulate Vercel serverless locally |
+| Command              | Use case                                      |
+| -------------------- | --------------------------------------------- |
+| `npm start`          | Local Express server on port 3100 (`bin/www`) |
+| `npm run dev:vercel` | Simulate Vercel serverless locally            |
 
 Local dev uses file logging in `logs/`; Vercel uses console + MongoDB transport only.

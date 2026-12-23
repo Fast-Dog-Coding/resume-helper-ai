@@ -1,6 +1,6 @@
 const winston = require('winston');
 const { combine, printf, timestamp, colorize } = winston.format;
-require('winston-mongodb');
+const MongoLogTransport = require('./mongo-log-transport');
 require('winston-daily-rotate-file');
 
 const LOG_DIR = process.env.LOG_DIR || 'logs/';
@@ -51,8 +51,7 @@ if (isVercel) {
 
 if (process.env.MONGODB_CONNECTION) {
   transports.push(
-    new winston.transports.MongoDB({
-      db: process.env.MONGODB_CONNECTION,
+    new MongoLogTransport({
       collection: 'server_logs',
       level: 'warn'
     })

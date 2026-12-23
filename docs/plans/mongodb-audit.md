@@ -17,9 +17,9 @@ Decision date: 2026-12-22 (Grant). Baseline branch: `develop`.
 
 `npm audit` reported critical/high/moderate findings from MongoDB driver 6.x, pulled in by:
 
-| Package           | Role                         | Driver pull                     |
-| ----------------- | ---------------------------- | ------------------------------- |
-| `mongoose` 8.x    | App ODM                      | `mongodb` ~6.20 / installed 6.x |
+| Package           | Role                          | Driver pull                     |
+| ----------------- | ----------------------------- | ------------------------------- |
+| `mongoose` 8.x    | App ODM                       | `mongodb` ~6.20 / installed 6.x |
 | `winston-mongodb` | Winston MongoDB log transport | `mongodb` ^6.5                  |
 
 Relevant advisories include `GHSA-qmhq-mh7j-xr7c`, `GHSA-77w5-j825-v4qm`, and `GHSA-c5cf-gf4q-92vj`. No 6.x driver clears all of them; driver **>= 7.9** is required. Mongoose 9.13.6 depends on `mongodb` ~7.9 (installs 7.9.1). Latest mongoose 8 still depends on driver 6.x.
@@ -39,13 +39,13 @@ Relevant advisories include `GHSA-qmhq-mh7j-xr7c`, `GHSA-77w5-j825-v4qm`, and `G
 - [x] After this step, `npm audit` may still report the `winston-mongodb` / driver 6.x finding — that is expected.
 - [x] Lint (`--max-warnings=0`) and tests pass on Node 26; no package version bump; no real DB in tests.
 
-### Step 2 — Custom MongoDB Winston transport (not this run)
+### Step 2 — Custom MongoDB Winston transport
 
-- Add `config/mongo-log-transport.js` that writes via `mongoose.connection`.
-- Switch `config/logger.js` to the custom transport.
-- Remove `winston-mongodb` from dependencies.
-- Unit tests with a **fake** connection only (never connect to MongoDB).
-- Stored log documents must keep today's shape:
+- [x] Add `config/mongo-log-transport.js` that writes via `mongoose.connection`.
+- [x] Switch `config/logger.js` to the custom transport.
+- [x] Remove `winston-mongodb` from dependencies.
+- [x] Unit tests with a **fake** connection only (never connect to MongoDB).
+- [x] Stored log documents must keep today's shape:
 
   ```js
   {
@@ -59,10 +59,10 @@ Relevant advisories include `GHSA-qmhq-mh7j-xr7c`, `GHSA-77w5-j825-v4qm`, and `G
   }
   ```
 
-- Collection: `server_logs`.
-- Level: `warn` (same threshold as today).
-- Queue logs until the connection is ready; cap the queue; report insert failures without crashing.
-- Do not duplicate error text in `message`.
+- [x] Collection: `server_logs`.
+- [x] Level: `warn` (same threshold as today).
+- [x] Queue logs until the connection is ready; cap the queue; report insert failures without crashing.
+- [x] Do not duplicate error text in `message`.
 
 ### Step 3 — Optional live check
 

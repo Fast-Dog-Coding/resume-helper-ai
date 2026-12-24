@@ -1,5 +1,5 @@
 const util = require('node:util');
-const Transport = require('winston-transport');
+const winston = require('winston');
 const mongoose = require('mongoose');
 
 const DEFAULT_COLLECTION = 'server_logs';
@@ -114,7 +114,7 @@ function buildLogDocument(info) {
  * Winston transport that inserts log documents through an existing mongoose
  * connection. Does not open a MongoClient of its own.
  */
-class MongoLogTransport extends Transport {
+class MongoLogTransport extends winston.Transport {
   /**
    * @param {object} [options]
    * @param {string} [options.level]

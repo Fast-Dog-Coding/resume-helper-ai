@@ -68,7 +68,7 @@ async function sync() {
           updatedAt: new Date()
         }
       },
-      { upsert: true, new: true, setDefaultsOnInsert: true }
+      { upsert: true, returnDocument: 'after', setDefaultsOnInsert: true }
     );
     logger.info(`Upserted Config document { key: '${INSTRUCTIONS_KEY}' }.`);
 

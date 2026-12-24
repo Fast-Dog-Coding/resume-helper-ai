@@ -10,7 +10,7 @@ For Fast Dog Coding’s broader hosting strategy, see [HOSTING.md](HOSTING.md).
 - This repository pushed to GitHub
 - [OpenRouter](https://openrouter.ai/) API key
 - [MongoDB Atlas](https://www.mongodb.com/atlas) cluster (Network Access must allow Vercel — use `0.0.0.0/0` or Atlas’s Vercel integration)
-- **Pro plan ($20/mo)** recommended for production chat (300s max function duration vs Hobby’s 60s max)
+- **Pro plan ($20/mo)** recommended for production chat (custom domains, better logs; see [HOSTING.md](HOSTING.md)). With Fluid compute (Vercel’s default), Hobby already allows up to 300s function duration.
 - **Node.js ^26.13.0** (Active LTS) — pinned in [`package.json`](package.json) `engines`. Vercel supports 26.x for builds and Functions and uses it as the default for new projects. `engines.node` overrides the version in Project Settings.
 
 ## 1. Create the Vercel project
@@ -23,7 +23,7 @@ For Fast Dog Coding’s broader hosting strategy, see [HOSTING.md](HOSTING.md).
 ### CLI alternative
 
 ```bash
-npm install
+npm ci
 npx vercel login
 npx vercel link
 npx vercel env pull .env.vercel   # optional: pull env vars locally
@@ -84,17 +84,7 @@ For local development, use Node 26 (e.g. `nvm install 26 && nvm use 26`), then r
 
 ### Function timeout
 
-[`vercel.json`](vercel.json) sets `maxDuration: 60` seconds. After upgrading to **Pro**, raise this to `300` if LLM responses occasionally exceed 60 seconds:
-
-```json
-{
-  "functions": {
-    "app.js": {
-      "maxDuration": 300
-    }
-  }
-}
-```
+[`vercel.json`](vercel.json) sets `maxDuration: 300` seconds for `app.js`. With Fluid compute (enabled by default), Vercel’s default duration for Node.js functions is 300 seconds on every plan, and Hobby’s maximum is also 300 seconds. Pro and Enterprise can configure higher limits; see [Configuring Maximum Duration](https://vercel.com/docs/functions/configuring-functions/duration).
 
 ## 3. Pilot deploy and smoke test
 
@@ -116,13 +106,13 @@ Use the Vercel preview URL first, then production after domain cutover.
 
 ### Troubleshooting
 
-| Symptom                            | Likely cause                                                            |
-| ---------------------------------- | ----------------------------------------------------------------------- |
-| 504 / timeout on chat              | Increase `maxDuration`; upgrade to Pro                                  |
-| MongoDB connection error           | Atlas Network Access blocking Vercel IPs                                |
-| Missing env at startup             | Check all variables in Vercel settings                                  |
-| Styles/scripts 404                 | Ensure files are under `public/` (Vercel ignores `express.static()`)    |
-| Rate limit too aggressive per user | In-memory limiter is per-instance; consider Upstash or Vercel WAF later |
+| Symptom                            | Likely cause                                                               |
+| ---------------------------------- | -------------------------------------------------------------------------- |
+| 504 / timeout on chat              | Function hit `maxDuration` (see Function timeout above); check Vercel logs |
+| MongoDB connection error           | Atlas Network Access blocking Vercel IPs                                   |
+| Missing env at startup             | Check all variables in Vercel settings                                     |
+| Styles/scripts 404                 | Ensure files are under `public/` (Vercel ignores `express.static()`)       |
+| Rate limit too aggressive per user | In-memory limiter is per-instance; consider Upstash or Vercel WAF later    |
 
 ## 4. Custom domain
 
@@ -161,11 +151,24 @@ After the soak period:
 3. Remove any App Runner–specific IAM roles, secrets, or CI/CD hooks no longer needed.
 4. Update [ROADMAP.md](ROADMAP.md) — platform migration complete.
 
+## Git branches and production
+
+- **`develop`** is the default and integration branch (open PRs against it).
+- **`main`** is production only. Vercel production deploys from `main`.
+- Releases are a `develop` → `main` pull request (see [AGENTS.md](AGENTS.md)).
+
 ## Local development
 
-| Command              | Use case                                      |
-| -------------------- | --------------------------------------------- |
-| `npm start`          | Local Express server on port 3100 (`bin/www`) |
-| `npm run dev:vercel` | Simulate Vercel serverless locally            |
+| Command              | Use case                                                                  |
+| -------------------- | ------------------------------------------------------------------------- |
+| `npm ci`             | Install dependencies from the lockfile (Node ^26.13.0)                    |
+| `npm start`          | Local Express server on port 3100 (`bin/www`)                             |
+| `npm run dev:vercel` | Simulate Vercel serverless locally                                        |
+| `npm test`           | Unit tests (`node --test`; no live OpenRouter, resume-master, or MongoDB) |
+| `npm run lint`       | ESLint with `--max-warnings=0`                                            |
+| `npm run format`     | Prettier write                                                            |
+| `npm run sync:db`    | Upsert instructions and drop legacy knowledge documents                   |
 
-Local dev uses file logging in `logs/`; Vercel uses console + MongoDB transport only.
+CI (`.github/workflows/ci.yml`) runs `npm ci`, `npm run lint`, and `npm test` on pushes and PRs to `develop` and `main`.
+
+Local non-Vercel runs write rotating files under `logs/` (override with `LOG_DIR`) and, when `MONGODB_CONNECTION` is set, also send warn-and-above logs to MongoDB. On Vercel (`VERCEL=1`), file transports are skipped; console plus the MongoDB transport are used.

@@ -67,6 +67,4 @@ api.delete('/thread', (req, res) => {
   res.status(200).json({ success: true });
 });
 
-api.get('/ip', (request, response) => response.send(request.ip));
-
 module.exports = api;

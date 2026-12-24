@@ -17,12 +17,13 @@ This application was built to showcase Grant's skills in using emerging technolo
 ## How to Run Your Own Version
 
 1. Clone the repository to your local machine.
-2. Navigate to the project directory.
-3. Install dependencies by running `npm ci`.
-4. Create an `.env` file in the project root. See `.env.sample` for a template and the [Required Environment Variables](#required-environment-variables) section below.
-   - You will need an [OpenRouter](https://openrouter.ai/) developer account and a MongoDB cluster.
-5. Start the application by running `npm start`.
-6. Open your web browser and navigate to `http://localhost:3100` to access the chatbot interface.
+2. Use **Node.js ^26.13.0** (see `.nvmrc` / `package.json` `engines`).
+3. Navigate to the project directory.
+4. Install dependencies by running `npm ci`.
+5. Create an `.env` file in the project root. See `.env.sample` for a template and the [Required Environment Variables](#required-environment-variables) section below. \
+   You will need an [OpenRouter](https://openrouter.ai/) developer account and a MongoDB cluster.
+6. Start the application by running `npm start`.
+7. Open your web browser and navigate to `http://localhost:3100` to access the chatbot interface.
 
 ### Required Environment Variables
 
@@ -43,7 +44,10 @@ The app validates required variables at startup and will exit if any are missing
 | `RATE_LIMIT_AMOUNT`     | Max requests per window per IP                                                                                                                                                      |
 | `RATE_LIMIT_PROXY`      | Number of proxies between user and server                                                                                                                                           |
 
-Optional: `LOG_LEVEL` (default `info`), `LOG_DIR` (default `logs/`), `PORT` (default `3100`), `NODE_ENV`.
+Optional: `LOG_LEVEL` (default `info`) \
+`LOG_DIR` (default `logs/`) \
+`PORT` (default `3100`) \
+`NODE_ENV`.
 
 Optional resume-projection overrides:
 
@@ -58,16 +62,23 @@ The Node client is vendored at `packages/resume-master` (`@fastdogcoding/resume-
 
 This app runs on [Vercel](https://vercel.com) as an Express serverless function. See [DEPLOYMENT.md](DEPLOYMENT.md) for setup, environment variables, smoke tests, and cutover from AWS App Runner.
 
+Git: **`develop`** is the default/integration branch; **`main`** is production (Vercel production deploys from `main`). See [AGENTS.md](AGENTS.md).
+
 For Fast Dog Coding’s default hosting choices across projects, see [HOSTING.md](HOSTING.md).
 
 ### Local development
 
-| Command              | Description                                                                                                                                                            |
-| -------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `npm start`          | Express server on port 3100                                                                                                                                            |
-| `npm run dev:vercel` | Simulate Vercel serverless locally (`npx vercel dev`; run `npx vercel login` once)                                                                                     |
-| `npm test`           | Unit tests for the projection client, context builder, chat input validation, OpenRouter model configuration, and the OpenAI SDK 7 chat path (mocked HTTP, no API key) |
-| `npm run sync:db`    | Upsert instructions and drop legacy knowledge documents                                                                                                                |
+| Command              | Description                                                                            |
+| -------------------- | -------------------------------------------------------------------------------------- |
+| `npm ci`             | Install dependencies from the lockfile (Node ^26.13.0)                                 |
+| `npm start`          | Express server on port 3100                                                            |
+| `npm run dev:vercel` | Simulate Vercel serverless locally (`npx vercel dev`; run `npx vercel login` once)     |
+| `npm test`           | Unit tests (`node --test`; mocked HTTP; no live OpenRouter, resume-master, or MongoDB) |
+| `npm run lint`       | ESLint with `--max-warnings=0`                                                         |
+| `npm run format`     | Prettier write                                                                         |
+| `npm run sync:db`    | Upsert instructions and drop legacy knowledge documents                                |
+
+CI (`.github/workflows/ci.yml`) runs `npm ci`, `npm run lint`, and `npm test` on pushes and PRs to `develop` and `main`.
 
 ## Technologies Used
 
@@ -96,7 +107,7 @@ For Fast Dog Coding’s default hosting choices across projects, see [HOSTING.md
 See [ROADMAP.md](ROADMAP.md) for the full list. Highlights include:
 
 - Expanding the knowledge base (courses, dates, content descriptions)
-- Adding unit tests for core logic
+- Broader test coverage beyond the existing `npm test` suite (see ROADMAP.md)
 - Expanded error handling and documentation
 
 ## Feedback

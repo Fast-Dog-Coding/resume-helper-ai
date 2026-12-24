@@ -76,7 +76,7 @@ app.use((req, res, next) => {
       scriptSrc: [
         "'self'",
         `'nonce-${res.locals.cspNonce}'`,
-        'https://cdn.jsdelivr.net/npm/marked/marked.min.js'
+        'https://cdn.jsdelivr.net/npm/marked@18.4.4/lib/marked.umd.min.js'
       ],
       styleSrc: ["'self'", "'unsafe-inline'", 'https://fonts.googleapis.com'],
       imgSrc: ["'self'", 'data:'],

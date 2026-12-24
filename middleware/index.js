@@ -47,22 +47,38 @@ function encrypt(text) {
 function getThreadId(req, res, next) {
   logger.debug('inside getThreadId()');
   const encryptedId = req.cookies.threadId; // Retrieve the encrypted threadId from the cookie
-  let threadId;
 
   try {
     if (encryptedId) {
       logger.debug(`encryptedId: ${encryptedId}`);
-      threadId = decrypt(encryptedId);
+      const threadId = decrypt(encryptedId);
+      if (typeof threadId !== 'string' || threadId.length === 0) {
+        throw new Error('Decrypted thread cookie was empty.');
+      }
+      req.threadId = threadId;
     } else {
-      threadId = crypto.randomUUID();
+      req.threadId = crypto.randomUUID();
     }
-
-    logger.debug(`threadId: ${threadId}`);
-    req.threadId = threadId;
   } catch (error) {
+    // A missing, rotated, or corrupt cookie must not leave threadId unset.
+    // Callers that query Mongo with an undefined id would otherwise match {}.
     logger.error(JSON.stringify(error, null, 2));
-  } finally {
-    next();
+    req.threadId = crypto.randomUUID();
+  }
+
+  logger.debug(`threadId: ${req.threadId}`);
+  next();
+}
+
+function cookieHoldsThreadId(encryptedId, threadId) {
+  if (!encryptedId || !threadId) {
+    return false;
+  }
+
+  try {
+    return decrypt(encryptedId) === threadId;
+  } catch {
+    return false;
   }
 }
 
@@ -74,8 +90,8 @@ function getThreadId(req, res, next) {
  * @param {import('express').NextFunction} next - The next middleware function in the stack.
  */
 function setThreadId(req, res, next) {
-  if (req.threadId && !req.cookies.threadId) {
-    // Only set the cookie if they don't already have one!
+  // Write a cookie for a first visit, and replace one that cannot be read.
+  if (req.threadId && !cookieHoldsThreadId(req.cookies.threadId, req.threadId)) {
     const expirationDate = new Date(Date.now() + 1000 * 60 * 60 * 24 * 7);
     const encryptedId = encrypt(req.threadId);
 

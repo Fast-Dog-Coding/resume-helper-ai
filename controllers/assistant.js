@@ -57,6 +57,10 @@ async function processChat(threadId, newContent, deps = {}) {
   const ThreadModel = deps.ThreadModel || Thread;
   const client = deps.client || openai;
 
+  if (typeof threadId !== 'string' || threadId.length === 0) {
+    throw new Error('processChat requires a thread id.');
+  }
+
   try {
     // 1. Fetch from Mongo or Create new Thread
     let thread = await ThreadModel.findOne({ threadId });

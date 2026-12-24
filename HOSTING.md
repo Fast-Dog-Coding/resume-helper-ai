@@ -38,10 +38,10 @@ flowchart LR
 
 ## Vercel plan guidance
 
-| Plan                  | When to use                                                       |
-| --------------------- | ----------------------------------------------------------------- |
-| **Hobby**             | Experiments, previews; avoid production LLM chat (short timeouts) |
-| **Pro ($20/mo/seat)** | Production sites, chat APIs, custom domains, better logs          |
+| Plan                  | When to use                                                                                                                                                                       |
+| --------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Hobby**             | Experiments and previews. Fluid compute defaults to 300s max duration (same as this app’s `vercel.json`); still limited for production sites (custom domains, logs, concurrency). |
+| **Pro ($20/mo/seat)** | Production sites, chat APIs, custom domains, better logs                                                                                                                          |
 
 One Pro seat is a reasonable default for a portfolio site, Candidate Concierge, and a few small APIs.
 

@@ -10,7 +10,7 @@ For Fast Dog Coding’s broader hosting strategy, see [HOSTING.md](HOSTING.md).
 - This repository pushed to GitHub
 - [OpenRouter](https://openrouter.ai/) API key
 - [MongoDB Atlas](https://www.mongodb.com/atlas) cluster (Network Access must allow Vercel — use `0.0.0.0/0` or Atlas’s Vercel integration)
-- **Pro plan ($20/mo)** recommended for production chat (300s max function duration vs Hobby’s 60s max)
+- **Pro plan ($20/mo)** recommended for production chat (custom domains, better logs; see [HOSTING.md](HOSTING.md)). With Fluid compute (Vercel’s default), Hobby already allows up to 300s function duration.
 - **Node.js ^26.13.0** (Active LTS) — pinned in [`package.json`](package.json) `engines`. Vercel supports 26.x for builds and Functions and uses it as the default for new projects. `engines.node` overrides the version in Project Settings.
 
 ## 1. Create the Vercel project
@@ -84,7 +84,7 @@ For local development, use Node 26 (e.g. `nvm install 26 && nvm use 26`), then r
 
 ### Function timeout
 
-[`vercel.json`](vercel.json) sets `maxDuration: 300` seconds for `app.js`. That duration requires a **Pro** plan (Hobby caps Functions at 60s). On Hobby, long chat requests can 504 even though the config asks for 300.
+[`vercel.json`](vercel.json) sets `maxDuration: 300` seconds for `app.js`. With Fluid compute (enabled by default), Vercel’s default duration for Node.js functions is 300 seconds on every plan, and Hobby’s maximum is also 300 seconds. Pro and Enterprise can configure higher limits; see [Configuring Maximum Duration](https://vercel.com/docs/functions/configuring-functions/duration).
 
 ## 3. Pilot deploy and smoke test
 
@@ -108,7 +108,7 @@ Use the Vercel preview URL first, then production after domain cutover.
 
 | Symptom                            | Likely cause                                                            |
 | ---------------------------------- | ----------------------------------------------------------------------- |
-| 504 / timeout on chat              | Increase `maxDuration`; upgrade to Pro                                  |
+| 504 / timeout on chat              | Function hit `maxDuration` (see Function timeout above); check Vercel logs |
 | MongoDB connection error           | Atlas Network Access blocking Vercel IPs                                |
 | Missing env at startup             | Check all variables in Vercel settings                                  |
 | Styles/scripts 404                 | Ensure files are under `public/` (Vercel ignores `express.static()`)    |

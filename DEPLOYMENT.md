@@ -106,13 +106,13 @@ Use the Vercel preview URL first, then production after domain cutover.
 
 ### Troubleshooting
 
-| Symptom                            | Likely cause                                                            |
-| ---------------------------------- | ----------------------------------------------------------------------- |
+| Symptom                            | Likely cause                                                               |
+| ---------------------------------- | -------------------------------------------------------------------------- |
 | 504 / timeout on chat              | Function hit `maxDuration` (see Function timeout above); check Vercel logs |
-| MongoDB connection error           | Atlas Network Access blocking Vercel IPs                                |
-| Missing env at startup             | Check all variables in Vercel settings                                  |
-| Styles/scripts 404                 | Ensure files are under `public/` (Vercel ignores `express.static()`)    |
-| Rate limit too aggressive per user | In-memory limiter is per-instance; consider Upstash or Vercel WAF later |
+| MongoDB connection error           | Atlas Network Access blocking Vercel IPs                                   |
+| Missing env at startup             | Check all variables in Vercel settings                                     |
+| Styles/scripts 404                 | Ensure files are under `public/` (Vercel ignores `express.static()`)       |
+| Rate limit too aggressive per user | In-memory limiter is per-instance; consider Upstash or Vercel WAF later    |
 
 ## 4. Custom domain
 

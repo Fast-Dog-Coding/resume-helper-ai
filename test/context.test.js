@@ -9,7 +9,8 @@ const {
   getCachedResume
 } = require('../config/context');
 
-const INSTRUCTIONS = 'You are Rio, the concierge for a fictional candidate. Answer only from the knowledge base.';
+const INSTRUCTIONS =
+  'You are Rio, the concierge for a fictional candidate. Answer only from the knowledge base.';
 
 const PROJECTED = {
   meta: {
@@ -33,9 +34,7 @@ const PROJECTED = {
       summary: 'Fictional consultancy used only in unit tests.'
     }
   ],
-  projects: [
-    { id: 'harbor', name: 'Harbor Notes' }
-  ]
+  projects: [{ id: 'harbor', name: 'Harbor Notes' }]
 };
 
 const STAR_CONTENT = [
@@ -147,21 +146,22 @@ describe('buildContext', () => {
     for (const value of [null, '', '   \n']) {
       let resumeCalled = false;
       await assert.rejects(
-        () => buildContext({
-          ConfigModel: configModel(value),
-          KnowledgeModel: {
-            find() {
-              throw new Error('Knowledge.find() must not be called');
+        () =>
+          buildContext({
+            ConfigModel: configModel(value),
+            KnowledgeModel: {
+              find() {
+                throw new Error('Knowledge.find() must not be called');
+              },
+              findOne() {
+                throw new Error('Knowledge.findOne() must not be called');
+              }
             },
-            findOne() {
-              throw new Error('Knowledge.findOne() must not be called');
+            loadResume: async () => {
+              resumeCalled = true;
+              return PROJECTED;
             }
-          },
-          loadResume: async () => {
-            resumeCalled = true;
-            return PROJECTED;
-          }
-        }),
+          }),
         (error) => {
           assert.match(error.message, /concierge_instructions/);
           assert.notEqual(error.message, 'You are a helpful assistant.');
@@ -175,20 +175,21 @@ describe('buildContext', () => {
   test('fails closed when Config.findOne rejects', async () => {
     const dbError = new Error('config collection unavailable');
     await assert.rejects(
-      () => buildContext({
-        ConfigModel: configModel(INSTRUCTIONS, { rejectWith: dbError }),
-        KnowledgeModel: {
-          find() {
-            throw new Error('Knowledge.find() must not be called');
+      () =>
+        buildContext({
+          ConfigModel: configModel(INSTRUCTIONS, { rejectWith: dbError }),
+          KnowledgeModel: {
+            find() {
+              throw new Error('Knowledge.find() must not be called');
+            },
+            findOne() {
+              throw new Error('Knowledge.findOne() must not be called');
+            }
           },
-          findOne() {
-            throw new Error('Knowledge.findOne() must not be called');
+          loadResume: async () => {
+            throw new Error('resume should not be loaded');
           }
-        },
-        loadResume: async () => {
-          throw new Error('resume should not be loaded');
-        }
-      }),
+        }),
       (error) => {
         assert.equal(error, dbError);
         assert.notEqual(error.message, 'You are a helpful assistant.');
@@ -201,21 +202,22 @@ describe('buildContext', () => {
     const projectionError = new Error('projection unavailable');
     let starCalled = false;
     await assert.rejects(
-      () => buildContext({
-        ConfigModel: configModel(INSTRUCTIONS),
-        KnowledgeModel: {
-          find() {
-            throw new Error('Knowledge.find() must not be called');
+      () =>
+        buildContext({
+          ConfigModel: configModel(INSTRUCTIONS),
+          KnowledgeModel: {
+            find() {
+              throw new Error('Knowledge.find() must not be called');
+            },
+            findOne() {
+              starCalled = true;
+              throw new Error('STAR should not be queried');
+            }
           },
-          findOne() {
-            starCalled = true;
-            throw new Error('STAR should not be queried');
+          loadResume: async () => {
+            throw projectionError;
           }
-        },
-        loadResume: async () => {
-          throw projectionError;
-        }
-      }),
+        }),
       (error) => {
         assert.equal(error, projectionError);
         assert.notEqual(error.message, 'You are a helpful assistant.');
@@ -305,14 +307,14 @@ describe('getCachedResume', { concurrency: false }, () => {
     await getCachedResume({
       getResumeFn,
       apiKey: 'k',
-      now: () => start + (15 * 60 * 1000) - 1
+      now: () => start + 15 * 60 * 1000 - 1
     });
     assert.equal(calls, 1);
 
     await getCachedResume({
       getResumeFn,
       apiKey: 'k',
-      now: () => start + (15 * 60 * 1000)
+      now: () => start + 15 * 60 * 1000
     });
     assert.equal(calls, 2);
 

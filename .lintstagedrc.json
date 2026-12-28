@@ -1,0 +1,5 @@
+{
+  "*.{js,mjs,cjs}": ["eslint --max-warnings=0 --no-warn-ignored", "prettier --write"],
+  "bin/www": ["eslint --max-warnings=0 --no-warn-ignored", "prettier --write"],
+  "*.{json,css,md,yml,yaml}": ["prettier --write"]
+}

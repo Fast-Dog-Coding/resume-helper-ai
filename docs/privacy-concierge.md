@@ -1,6 +1,6 @@
 # Privacy & Terms — Candidate Concierge
 
-*Last updated: May 28, 2026*
+_Last updated: May 28, 2026_
 
 **Not legal advice.** This page describes how [Candidate Concierge](https://candidate-concierge.fastdogcoding.com/) handles information when you use the chat.
 
@@ -50,13 +50,13 @@ We do **not** sell your chat content.
 
 User messages (and the system context needed to answer about Grant’s professional background) are processed by:
 
-| Provider | Role |
-|----------|------|
-| [OpenRouter](https://openrouter.ai/privacy) | Routes requests to configured AI models |
-| Model providers (e.g. Google, OpenAI via OpenRouter) | Generate AI responses from your prompts |
-| [MongoDB Atlas](https://www.mongodb.com/legal/privacy-policy) | Stores conversation threads |
-| [Vercel](https://vercel.com/legal/privacy-policy) | Hosts the application |
-| Google Fonts, jsDelivr | Deliver fonts and the Markdown renderer script |
+| Provider                                                      | Role                                           |
+| ------------------------------------------------------------- | ---------------------------------------------- |
+| [OpenRouter](https://openrouter.ai/privacy)                   | Routes requests to configured AI models        |
+| Model providers (e.g. Google, OpenAI via OpenRouter)          | Generate AI responses from your prompts        |
+| [MongoDB Atlas](https://www.mongodb.com/legal/privacy-policy) | Stores conversation threads                    |
+| [Vercel](https://vercel.com/legal/privacy-policy)             | Hosts the application                          |
+| Google Fonts, jsDelivr                                        | Deliver fonts and the Markdown renderer script |
 
 Each provider has its own privacy practices. Content you submit may be processed in the United States or other regions where these providers operate.
 

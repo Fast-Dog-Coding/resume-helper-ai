@@ -22,9 +22,7 @@ const server = http.createServer(app);
 connectDB()
   .then(() => {
     logger.info('MongoDB Connected!');
-    server.listen(port)
-      .on('error', onError)
-      .on('listening', onListening);
+    server.listen(port).on('error', onError).on('listening', onListening);
   })
   .catch((error) => {
     logger.error('MongoDB connection error:', error);

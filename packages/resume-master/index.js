@@ -29,7 +29,10 @@ function requestBody(options) {
  * Reads nothing from disk, does not take a resume document, and does not
  * carry allow lists. A non-empty `baseUrl` selects the service. Otherwise a
  * non-empty `RESUME_SERVICE_URL` does. Otherwise the request goes to
- * https://resume-master-nu.vercel.app. Errors never include the API key.
+ * https://resume-master-nu.vercel.app. Errors never include the API key
+ * or the response body. Transport failures and bodies that are not JSON
+ * throw "getResume request failed" with no cause. A non-OK status throws
+ * "getResume failed with HTTP <status>" and does not read the body.
  */
 export async function getResume(apiKey, options = {}, baseUrl) {
     if (typeof apiKey !== "string" || apiKey.length === 0) {
@@ -55,5 +58,54 @@ export async function getResume(apiKey, options = {}, baseUrl) {
     if (!response.ok) {
         throw new Error(`getResume failed with HTTP ${response.status}`);
     }
-    return (await response.json());
+    try {
+        return (await response.json());
+    }
+    catch {
+        throw new Error("getResume request failed");
+    }
+}
+/**
+ * Fetch one client's writing style.
+ * A non-empty `baseUrl` selects the service. Otherwise a non-empty
+ * `RESUME_SERVICE_URL` does. Otherwise the request goes to
+ * https://resume-master-nu.vercel.app. `options.parts` is sent as the `parts`
+ * query parameter. An empty or omitted list requests every part. Errors never
+ * include the API key or the response body. Transport failures and bodies that
+ * are not JSON throw "getWritingStyle request failed" with no cause. A non-OK
+ * status throws "getWritingStyle failed with HTTP <status>" and does not read
+ * the body. The request has no body.
+ */
+export async function getWritingStyle(apiKey, baseUrl, options) {
+    if (typeof apiKey !== "string" || apiKey.length === 0) {
+        throw new Error("getWritingStyle requires an apiKey");
+    }
+    const root = serviceUrl(baseUrl);
+    const endpoint = new URL("/v1/writing-style", root.endsWith("/") ? root : `${root}/`);
+    const parts = options?.parts;
+    if (parts && parts.length > 0) {
+        endpoint.searchParams.set("parts", parts.join(","));
+    }
+    let response;
+    try {
+        response = await fetch(endpoint, {
+            method: "POST",
+            headers: {
+                Authorization: `Bearer ${apiKey}`,
+                Accept: "application/json",
+            },
+        });
+    }
+    catch {
+        throw new Error("getWritingStyle request failed");
+    }
+    if (!response.ok) {
+        throw new Error(`getWritingStyle failed with HTTP ${response.status}`);
+    }
+    try {
+        return (await response.json());
+    }
+    catch {
+        throw new Error("getWritingStyle request failed");
+    }
 }

@@ -1,0 +1,6 @@
+package-lock.json
+packages/resume-master/
+logs/
+views/*.ejs
+config/instructions.md
+.vscode/launch.json

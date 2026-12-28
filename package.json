@@ -1,18 +1,18 @@
 {
   "name": "candidate-concierge",
-  "version": "2.1.0",
+  "version": "2.2.0",
   "private": true,
   "engines": {
-    "node": "26.x"
+    "node": "^26.13.0"
   },
   "scripts": {
     "start": "node ./bin/www",
-    "dev:vercel": "vercel dev",
+    "dev:vercel": "npx vercel dev",
     "sync:db": "node ./scripts/sync-concierge-db.js",
-    "test": "node --test test/*.test.js",
-    "push-patch": "npm version patch && git push",
-    "push-minor": "npm version minor && git push",
-    "push-major": "npm version major && git push"
+    "test": "node --require ./test/setup-isolation.js --test test/*.test.js",
+    "lint": "eslint . --max-warnings=0",
+    "format": "prettier --write .",
+    "prepare": "husky"
   },
   "dependencies": {
     "@fastdogcoding/resume-master": "file:./packages/resume-master",
@@ -23,16 +23,20 @@
     "express-rate-limit": "^7.2.0",
     "helmet": "^7.1.0",
     "http-errors": "~1.6.3",
-    "mongodb": "^6.6.0",
-    "mongoose": "^8.3.3",
+    "mongoose": "^9.13.6",
     "morgan": "^1.10.1",
-    "openai": "^4.40.2",
+    "openai": "^7.57.0",
     "winston": "^3.13.0",
-    "winston-daily-rotate-file": "^5.0.0",
-    "winston-mongodb": "^7.0.1"
+    "winston-daily-rotate-file": "^5.0.0"
   },
   "devDependencies": {
+    "@eslint/js": "^10.0.1",
     "@types/express": "^4.17.21",
-    "vercel": "^65.4.0"
+    "eslint": "^10.17.0",
+    "eslint-config-prettier": "^10.2.0",
+    "globals": "^17.15.1",
+    "husky": "^9.1.7",
+    "lint-staged": "^17.7.1",
+    "prettier": "^3.10.3"
   }
 }
